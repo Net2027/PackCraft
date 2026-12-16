@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T13:26:36Z",
+  "updatedAt": "2026-12-16T13:37:18Z",
   "packs": [
     {
       "name": "!          §2§l§oToxin §f§l§o16x",
@@ -1752,6 +1752,13 @@
       "description": "اخبار و اطلاع رسانی سایت در این کانال",
       "link": "https://rubika.ir/pack_405",
       "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Contact/کانال ما در پیامرسان روبیکا/images%20(3).jpg",
+      "tested": false
+    },
+    {
+      "name": "گپ پک کرفت(black craft )",
+      "description": "گپ اختصاصی پک کرفت",
+      "link": "https://rubika.ir/joing/BCBAHGGCC0AXSBCEYLWXYEQUKZHRBRWJ",
+      "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Contact/گپ پک کرفت(black craft )/IMG_20261216_170335_982.jpg",
       "tested": false
     }
   ]
