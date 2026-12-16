@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+ <defs>
+  <linearGradient id="sun" x2=".35" y2="1"><stop stop-color="#fffdb0"/><stop offset="1" stop-color="#ffac13"/></linearGradient>
+  <path id="ray" fill="#ffcd51" d="M46 3h7v12h-7z"/>
+ </defs>
+ <g transform="translate(2 -1) rotate(9 50 47)">
+  <use href="#ray"/><use href="#ray" transform="rotate(45 50 47)"/><use href="#ray" transform="rotate(90 50 47)"/><use href="#ray" transform="rotate(-45 50 47)"/><use href="#ray" transform="rotate(-90 50 47)"/>
+  <path fill="#e16c12" d="M20 26 71 20 81 25V68L30 75 20 70Z"/>
+  <path fill="#ff9420" d="M71 20 81 25V68L71 64Z"/>
+  <path fill="url(#sun)" d="M20 26 71 20V64L20 70Z"/>
+  <path fill="#fffde6" d="M24 29 56 25V30L29 34V45H24Z"/>
+ </g>
+ <path fill="#a891b0" d="M12 70 29 64 41 66 56 61 88 71V80L68 89 12 80Z"/>
+ <path fill="#fff1ce" d="M12 70 29 64 41 66 56 61 88 71 68 79Z"/>
+ <path fill="#e3d5d4" d="M12 70 68 79V89L12 80Z"/>
+ <path fill="#ffe7c6" d="M31 58 59 62V79L31 75Z"/>
+ <path fill="#fffdef" d="M31 58 47 52 74 56 59 62Z"/>
+ <path fill="#c0a8b8" d="M59 62 74 56V73L59 79Z"/>
+</svg>

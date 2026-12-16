@@ -25,19 +25,31 @@ function testedBadge(item) {
     ? '<span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span>'
     : '<span class="tested-badge untested"><i class="ph-bold ph-minus-circle"></i> تست نشده</span>';
 }
-function featuredBadge(item) {
-  return item && item.featured
-    ? '<span class="featured-badge"><i class="ph-fill ph-medal"></i><span>پیشنهاد شده توسط سردبیر<span class="featured-badge-line2">پک کرفت</span></span></span>'
-    : '';
+function editions(it) {
+  const compat = it.compatibility || '';
+  return [
+    (it.java || /جاوا|java/i.test(compat)) && 'java',
+    (it.bedrock || /بدراک|bedrock/i.test(compat)) && 'bedrock',
+  ].filter(Boolean);
 }
-function compatBadge(item) {
-  return item && item.compatibility ? `<span class="mod-compat-badge">${escapeHtml(item.compatibility)}</span>` : '';
+
+function badges(cat, it) {
+  const edition = it.compatibility || editions(it).map(id => id === 'java' ? 'جاوا' : 'بدراک').join(' و ');
+  return [
+    cat.id !== 'films' ? testedBadge(it) : '',
+    edition ? `<span class="mod-compat-badge">${escapeHtml(edition)}</span>` : '',
+  ].join('');
 }
-function itemIcon(item, fallback, klass) {
-  return item && item.icon
-    ? `<img src="${escapeHtml(item.icon)}" alt="${escapeHtml(cleanName(item.name))}" class="${klass || 'item-icon-img'}" loading="lazy" width="72" height="72">`
-    : `<i class="ph-fill ${fallback}"></i>`;
+
+function artwork(cat, it, priority = false) {
+  const image = it.icon ? `<img src="${escapeHtml(it.icon)}" alt="" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` : '';
+  return `<div class="cover" data-category="${cat.id}">${image}</div>`;
 }
+
+function saveButton() {
+  return '<button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>';
+}
+
 function slugify(name, idx, taken) {
   let s = cleanName(name)
     .replace(/[§!@#$%^&*()+=\[\]{};:'"\\|,.<>\/?~`؟،«»]/g, ' ')
@@ -58,40 +70,40 @@ const enc = encodeURIComponent;
 const CATS = [
   {
     id: 'mods', dir: 'mods', label: 'مودها', labelSingular: 'مود', eyebrow: 'GAME MODS',
-    list: data.mods, fallbackIcon: 'ph-puzzle-piece mod-item-icon', dlIcon: 'ph-download-simple',
-    titleFn: n => `دانلود مود ماینکرفت | ${faDigits(n)} مود تست‌شده جاوا و بدراک | پک کرفت`,
-    descFn: n => `دانلود مود ماینکرفت برای جاوا و بدراک — ${faDigits(n)} مود تست‌شده با توضیح فارسی، سازگاری و لینک مستقیم. همراه با راهنمای نصب مود.`,
+    list: data.mods, dlIcon: 'ph-download-simple',
+    titleFn: n => `دانلود مود ماینکرفت | ${faDigits(n)} مود جاوا و بدراک | پک کرفت`,
+    descFn: n => `دانلود مود ماینکرفت برای جاوا و بدراک — ${faDigits(n)} مود با توضیح فارسی، سازگاری و لینک مستقیم. همراه با راهنمای نصب مود.`,
     h1: 'دانلود مود ماینکرفت',
-    leadFn: n => `قابلیت‌های بیشتر، ماجراجویی‌های تازه‌تر؛ ${faDigits(n)} مود تست‌شده برای نسخه‌های جاوا و بدراک با توضیح فارسی و لینک دانلود مستقیم. برای نصب، راهنمای مودهای جاوا و بدراک را ببین.`,
+    leadFn: n => `قابلیت‌های بیشتر، ماجراجویی‌های تازه‌تر؛ ${faDigits(n)} مود برای نسخه‌های جاوا و بدراک با توضیح فارسی و لینک دانلود مستقیم.`,
     itemTitleFn: n => `دانلود مود ${n} ماینکرفت | پک کرفت`,
     itemH1Fn: n => `دانلود مود ${n} ماینکرفت`,
     itemDescFn: (n, d) => `${d || `مود ${n} برای ماینکرفت`} — دانلود مستقیم مود ${n} با توضیح فارسی، وضعیت تست و سازگاری از پک کرفت، مرجع تخصصی ماینکرفت.`.slice(0, 300),
   },
   {
     id: 'packs', dir: 'resource-packs', label: 'ریسورس پک‌ها', labelSingular: 'ریسورس پک', eyebrow: 'RESOURCE PACKS',
-    list: data.packs, fallbackIcon: 'ph-folder', dlIcon: null,
-    titleFn: n => `دانلود ریسورس پک ماینکرفت | ${faDigits(n)} پک تست‌شده | پک کرفت`,
-    descFn: n => `دانلود ریسورس پک و تکسچر پک ماینکرفت برای نسخه‌های جاوا و بدراک — ${faDigits(n)} پک تست‌شده با توضیح فارسی و لینک مستقیم، رایگان از پک کرفت.`,
+    list: data.packs,
+    titleFn: n => `دانلود ریسورس پک ماینکرفت | ${faDigits(n)} پک | پک کرفت`,
+    descFn: n => `دانلود ریسورس پک و تکسچر پک ماینکرفت برای نسخه‌های جاوا و بدراک — ${faDigits(n)} پک با توضیح فارسی و لینک مستقیم، رایگان از پک کرفت.`,
     h1: 'دانلود ریسورس پک ماینکرفت',
-    leadFn: n => `بافت تازه‌ای به دنیایت بده؛ ${faDigits(n)} ریسورس پک تست‌شده برای جاوا و بدراک، با توضیح فارسی و لینک دانلود مستقیم.`,
+    leadFn: n => `بافت تازه‌ای به دنیایت بده؛ ${faDigits(n)} ریسورس پک برای جاوا و بدراک، با توضیح فارسی و لینک دانلود مستقیم.`,
     itemTitleFn: n => `دانلود ریسورس پک ${n} ماینکرفت | پک کرفت`,
     itemH1Fn: n => `دانلود ریسورس پک ${n} ماینکرفت`,
     itemDescFn: (n, d) => `${d || `ریسورس پک ${n} برای ماینکرفت`} — دانلود مستقیم ریسورس پک ${n} برای نسخه‌های جاوا و بدراک با توضیح فارسی از پک کرفت.`.slice(0, 300),
   },
   {
     id: 'shaders', dir: 'shaders', label: 'شیدرها', labelSingular: 'شیدر', eyebrow: 'SHADERS',
-    list: data.shaders, fallbackIcon: 'ph-sparkle mod-item-icon', dlIcon: 'ph-download-simple',
-    titleFn: n => `دانلود شیدر ماینکرفت | ${faDigits(n)} شیدر تست‌شده | پک کرفت`,
-    descFn: n => `دانلود شیدر ماینکرفت برای جاوا و بدراک — ${faDigits(n)} شیدر تست‌شده با توضیح فارسی و لینک مستقیم؛ نور و رنگ تازه برای دنیای بلوکی تو.`,
+    list: data.shaders, dlIcon: 'ph-download-simple',
+    titleFn: n => `دانلود شیدر ماینکرفت | ${faDigits(n)} شیدر | پک کرفت`,
+    descFn: n => `دانلود شیدر ماینکرفت برای جاوا و بدراک — ${faDigits(n)} شیدر با توضیح فارسی و لینک مستقیم؛ نور و رنگ تازه برای دنیای بلوکی تو.`,
     h1: 'دانلود شیدر ماینکرفت',
-    leadFn: n => `نور و رنگ تازه برای دنیای بلوکی تو؛ ${faDigits(n)} شیدر تست‌شده با توضیح فارسی و لینک دانلود مستقیم.`,
+    leadFn: n => `نور و رنگ تازه برای دنیای بلوکی تو؛ ${faDigits(n)} شیدر با توضیح فارسی و لینک دانلود مستقیم.`,
     itemTitleFn: n => `دانلود شیدر ${n} ماینکرفت | پک کرفت`,
     itemH1Fn: n => `دانلود شیدر ${n} ماینکرفت`,
     itemDescFn: (n, d) => `${d || `شیدر ${n} برای ماینکرفت`} — دانلود مستقیم شیدر ${n} با توضیح فارسی و وضعیت تست از پک کرفت.`.slice(0, 300),
   },
   {
     id: 'films', dir: 'videos', label: 'ویدیوها', labelSingular: 'ویدیو', eyebrow: 'WATCH & PLAY',
-    list: data.films, fallbackIcon: 'ph-video-camera mod-item-icon', dlIcon: 'ph-play-circle',
+    list: data.films, dlIcon: 'ph-play-circle',
     titleFn: () => 'ویدیوهای ماینکرفت | آموزش و معرفی مودها | پک کرفت',
     descFn: () => 'تماشای ویدیوهای ماینکرفت پک کرفت: آموزش نصب مود و شیدر، تست و معرفی مودهای ماینکرفت به فارسی در آپارات.',
     h1: 'ویدیوهای ماینکرفت',
@@ -140,6 +152,7 @@ const PAGE_JS = `<script>
     if(t)t.addEventListener('click',function(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='light'?'dark':'light';d.setAttribute('data-theme',n);try{localStorage.setItem('packcraft_theme',n);}catch(e){}});
     var h=document.getElementById('site-header'),b=document.getElementById('nav-toggle');
     function setMenu(o){if(h)h.classList.toggle('nav-open',o);if(b){b.setAttribute('aria-expanded',o?'true':'false');var i=b.querySelector('i');if(i)i.className=o?'ph-bold ph-x':'ph-bold ph-list';}}
+    window.addEventListener('resize',function(){if(window.innerWidth>1040)setMenu(false);});
     if(b)b.addEventListener('click',function(){setMenu(!h.classList.contains('nav-open'));});
     document.addEventListener('click',function(e){if(h&&h.classList.contains('nav-open')&&!h.contains(e.target))setMenu(false);});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
@@ -150,8 +163,8 @@ const PAGE_JS = `<script>
 
 function navHtml(active) {
   const items = [
-    ['/', 'ph-house', 'صفحه اصلی', active === 'home'],
-    ['/resource-packs/', 'ph-package', 'ریسورس پک‌ها', active === 'resource-packs'],
+    ['/', 'ph-house', 'خانه', active === 'home'],
+    ['/resource-packs/', 'ph-package', 'ریسورس‌پک‌ها', active === 'resource-packs'],
     ['/mods/', 'ph-puzzle-piece', 'مودها', active === 'mods'],
     ['/shaders/', 'ph-sparkle', 'شیدرها', active === 'shaders'],
     ['/videos/', 'ph-video-camera', 'ویدیوها', active === 'videos'],
@@ -162,13 +175,10 @@ function navHtml(active) {
   return `<header id="site-header">
             <a href="/" class="logo-section" aria-label="پک کرفت — صفحه اصلی">
                 <span class="logo-badge">
-                    <img src="/logo.png" alt="پک کرفت">
-                    <span class="logo-badge-corners" aria-hidden="true"></span>
+                    <img src="/assets/brand.webp" alt="پک کرفت">
                 </span>
                 <span class="brand-text">
-                    <span class="brand-name">PackCraft</span>
-                    <span class="brand-tagline">مرجع تخصصی ماینکرفت</span>
-                    <span class="brand-sys" aria-hidden="true">ARCTIC PROTOCOL // v2</span>
+                    <span class="brand-name">Pack<b>Craft</b></span>
                 </span>
             </a>
             <div class="nav-wrapper" id="nav-wrapper">
@@ -179,9 +189,12 @@ function navHtml(active) {
                 </nav>
             </div>
             <div class="header-actions">
+                <button type="button" class="saved-open" aria-label="ذخیره‌شده‌ها" title="ذخیره‌شده‌ها" aria-haspopup="dialog" hidden>
+                    <span class="bookmark" aria-hidden="true"></span><span>ذخیره‌شده‌ها</span>
+                </button>
                 <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تغییر حالت روشن و تاریک" title="حالت روشن / تاریک">
-                    <i class="ph-fill ph-moon theme-icon-dark"></i>
-                    <i class="ph-fill ph-sun theme-icon-light"></i>
+                    <i class="ph-fill ph-sun theme-icon-dark"></i>
+                    <i class="ph-fill ph-moon theme-icon-light"></i>
                 </button>
                 <button id="nav-toggle" class="nav-toggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="nav-wrapper">
                     <i class="ph-bold ph-list"></i>
@@ -193,12 +206,18 @@ function navHtml(active) {
 const FOOTER_HTML = `<footer>
         <div class="footer-inner">
             <div class="footer-brand">
-                <img src="/logo.png" alt="" loading="lazy">
+                <img src="/assets/brand.webp" alt="" loading="lazy">
                 <div class="footer-brand-text">
                     <strong>پک کرفت</strong>
                     <span aria-hidden="true">دنیای تو، به سبک تو</span>
                 </div>
             </div>
+            <nav class="footer-links-quick" aria-label="پیوندهای مفید">
+                <a href="/#guide">راهنمای نصب</a>
+                <a href="/#about">درباره ما</a>
+                <a href="/#contact">تماس با ما</a>
+                <a href="https://packcraft.zapier.app/" target="_blank" rel="noopener">پشتیبانی</a>
+            </nav>
             <div class="footer-rights">
                 تمامی حقوق برای <strong>پک کرفت</strong> محفوظ است - ۱۴۰۵
             </div>
@@ -211,7 +230,7 @@ function pageShell(cfg) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${cfg.title}</title>
+    <title>${escapeHtml(cfg.title)}</title>
     <meta name="description" content="${escapeHtml(cfg.description)}">
     <link rel="canonical" href="${cfg.url}">
     <meta name="theme-color" content="#080d17">
@@ -222,16 +241,16 @@ function pageShell(cfg) {
     <meta property="og:url" content="${cfg.url}">
     <meta property="og:title" content="${escapeHtml(cfg.title)}">
     <meta property="og:description" content="${escapeHtml(cfg.description)}">
-    <meta property="og:image" content="${cfg.image || SITE + '/world.png'}">
+    <meta property="og:image" content="${escapeHtml(cfg.image || SITE + '/world.png')}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${escapeHtml(cfg.title)}">
     <meta name="twitter:description" content="${escapeHtml(cfg.description)}">
-    <meta name="twitter:image" content="${cfg.image || SITE + '/world.png'}">
-    <link rel="icon" type="image/png" href="/logo.png">
+    <meta name="twitter:image" content="${escapeHtml(cfg.image || SITE + '/world.png')}">
+    <link rel="icon" type="image/webp" href="/assets/brand.webp">
     <link rel="preload" href="/fonts/vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/style.css?v=valley1">
     <script type="application/ld+json">
-    ${cfg.ld}
+    ${cfg.ld.replace(/</g, '\\u003c')}
     </script>
     ${THEME_INIT}
     ${YEKTANET_HEAD}
@@ -239,23 +258,7 @@ function pageShell(cfg) {
 <body>
     <a href="#main-content" class="skip-link">رفتن به محتوای اصلی</a>
 
-    <div class="fixed-bg" aria-hidden="true">
-        <span class="cinema-atmosphere"></span>
-        <span class="cinema-architecture"></span>
-        <span class="cinema-floor"></span>
-        <span class="cinema-vignette"></span>
-    </div>
-    <div class="bg-scanlines"></div>
-    <div class="bg-pixel">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-
-    <div class="header-shell animate-up delay-1" id="header-shell">
+    <div class="header-shell" id="header-shell">
     ${navHtml(cfg.active)}
     </div>
     <main id="main-content" tabindex="-1">
@@ -267,6 +270,7 @@ function pageShell(cfg) {
     </div>
     ${FOOTER_HTML}
     ${PAGE_JS}
+    <script src="/site-client.js?v=valley1" defer></script>
 </body>
 </html>
 `;
@@ -281,34 +285,70 @@ function writePage(relPath, cfg) {
 // ---------- 1) hub pages ----------
 const cardHref = (cat, it) => `/${cat.dir}/${enc(it._slug)}/`;
 
-function hubCard(cat, it, idx) {
+function hubCard(cat, it) {
   const href = cardHref(cat, it);
-  if (cat.id === 'packs') {
-    return `<a href="${href}" class="pack-item" style="text-decoration:none;color:inherit;--i:${Math.min(idx, 9)}">
-                        <div class="item-head">${itemIcon(it, 'ph-folder')}</div>
-                        <span class="item-name">${escapeHtml(it._name)}</span>
-                        <div class="item-badges">${testedBadge(it)}${featuredBadge(it)}</div>
-                        ${it.description ? `<p class="pack-item-desc">${escapeHtml(it.description)}</p>` : ''}
-                        <span class="item-more">مشاهده و دانلود <i class="ph-bold ph-arrow-left"></i></span>
-                    </a>`;
-  }
-  return `<a href="${href}" class="mod-item" style="text-decoration:none;color:inherit;--i:${Math.min(idx, 9)}">
-                        <div class="item-head">${itemIcon(it, cat.fallbackIcon)}</div>
-                        <span class="mod-item-name">${escapeHtml(it._name)}</span>
-                        <div class="item-badges">${testedBadge(it)}${featuredBadge(it)}${cat.id !== 'films' ? compatBadge(it) : ''}</div>
-                        ${it.description ? `<p class="pack-item-desc">${escapeHtml(it.description)}</p>` : ''}
-                        <span class="item-more">مشاهده و دانلود <i class="ph-bold ph-arrow-left"></i></span>
-                    </a>`;
+  return `<article class="tile" data-editions="${editions(it).join(' ')}" data-tested="${!!it.tested}" data-featured="${!!it.featured}">
+      <a href="${href}" class="tile-link">
+        ${artwork(cat, it)}
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>${escapeHtml(it._name)}</bdi></h3>
+          <div class="item-badges">${badges(cat, it)}</div>
+          ${it.description && it.description !== it.name ? `<p class="pack-item-desc">${escapeHtml(it.description)}</p>` : ''}
+          <span class="item-more">${cat.id === 'films' ? 'تماشای ویدیو' : 'مشاهده و دانلود'} <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      ${saveButton()}
+      ${it.featured ? '<span class="pick"><i class="ph ph-medal"></i> منتخب</span>' : ''}
+    </article>`;
 }
 
-function itemListLd(name, url, items) {
+// The home page and the generated pages share one source of truth for slugs,
+// including names containing formatting codes and duplicate titles.
+function buildHome() {
+  const file = path.join(ROOT, 'index.html');
+  const html = fs.readFileSync(file, 'utf8');
+  const index = CATS.flatMap(cat => cat.items.map(it => ({
+    title: it._name, category: cat.labelSingular, href: cardHref(cat, it),
+    description: it.description || '', edition: it.compatibility || '',
+  })));
+  const topics = CATS.map(cat => `
+    <a class="topic" data-category="${cat.id}" href="/${cat.dir}/">
+      <div><h2>${cat.id === 'packs' ? 'ریسورس‌پک‌ها' : cat.label}</h2>
+      <span>${faDigits(cat.items.length)} ${cat.id === 'packs' ? 'پک' : cat.labelSingular} <i class="ph ph-arrow-left"></i></span></div>
+      <img src="/assets/${cat.id}.svg" width="88" height="88" alt="">
+    </a>`).join('');
+  const mods = CATS.find(cat => cat.id === 'mods');
+  const picks = mods.items.filter(it => it.featured).slice(0, 12);
+  const section = `<!-- catalog:start -->
+  <nav class="topics" aria-label="دسته‌بندی‌ها">${topics}
+  </nav>
+  ${picks.length ? `<section aria-labelledby="featured-title">
+    <div class="section-heading">
+      <h2 id="featured-title"><i class="ph ph-sparkle"></i>مودهای منتخب</h2>
+      <div class="rail-actions">
+        <a href="/mods/">همهٔ مودها <i class="ph ph-arrow-left"></i></a>
+        <button type="button" aria-label="قبلی" data-step="1" hidden><i class="ph ph-arrow-right"></i></button>
+        <button type="button" aria-label="بعدی" data-step="-1" hidden><i class="ph ph-arrow-left"></i></button>
+      </div>
+    </div>
+    <div class="rail">${picks.map(it => hubCard(mods, it)).join('\n')}</div>
+  </section>` : ''}
+  <script type="application/json" id="catalog-index">${JSON.stringify(index).replace(/</g, '\\u003c')}</script>
+  <!-- catalog:end -->`;
+  const region = /<!-- catalog:start -->[\s\S]*?<!-- catalog:end -->/;
+  if (!region.test(html)) throw new Error('Missing catalog markers in index.html');
+  fs.writeFileSync(file, html.replace(region, () => section));
+}
+buildHome();
+
+function itemListLd(name, cat, items) {
   return JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     'name': name,
     'numberOfItems': items.length,
     'itemListElement': items.map((it, i) => {
-      const el = { '@type': 'ListItem', 'position': i + 1, 'name': it._name, 'url': url };
+      const el = { '@type': 'ListItem', 'position': i + 1, 'name': it._name, 'url': SITE + cardHref(cat, it) };
       if (it.description) el.description = String(it.description).slice(0, 300);
       return el;
     }),
@@ -317,15 +357,40 @@ function itemListLd(name, url, items) {
 
 for (const cat of CATS) {
   const url = `${SITE}/${cat.dir}/`;
-  const content = `<div class="catalog-heading"><div class="page-eyebrow">${cat.eyebrow}</div><h1>${cat.h1}</h1><p>${escapeHtml(cat.leadFn(cat.items.length))}</p></div>
-        <div class="packs-grid" style="display:grid;">\n${cat.items.map((it, i) => hubCard(cat, it, i)).join('\n')}\n</div>`;
+  const content = `<section class="archive" data-category="${cat.id}">
+    <div class="catalog-heading">
+      <div><div class="page-eyebrow">${cat.eyebrow}</div>
+        <h1>${cat.h1}</h1><p>${escapeHtml(cat.leadFn(cat.items.length))}</p>
+      </div>
+      <img src="/assets/${cat.id}.svg" width="112" height="112" alt="">
+    </div>
+    <form class="catalog-toolbar" role="search" hidden>
+      <label class="site-search-box"><i class="ph ph-magnifying-glass"></i>
+        <input type="search" name="q" placeholder="جستجو در ${cat.label}…" aria-label="جستجو در ${cat.label}" autocomplete="off">
+      </label>
+      ${cat.id === 'films' ? '' : `<select name="edition" aria-label="نسخه بازی">
+        <option value="">همه نسخه‌ها</option><option value="java">جاوا</option><option value="bedrock">بدراک</option>
+      </select>
+      <label class="filter"><input type="checkbox" name="tested">تست شده</label>`}
+      ${cat.items.some(it => it.featured) ? '<label class="filter"><input type="checkbox" name="featured">منتخب</label>' : ''}
+      <select name="order" aria-label="ترتیب نمایش">
+        <option value="">ترتیب پیش‌فرض</option><option value="name">الفبایی</option>
+      </select>
+      <output aria-live="polite"></output>
+    </form>
+    <div class="packs-grid">${cat.items.map(it => hubCard(cat, it)).join('\n')}</div>
+    <div class="no-results-panel" hidden>
+      <h2>نتیجه‌ای پیدا نشد</h2>
+      <button type="button" class="clear-filters">پاک کردن فیلترها</button>
+    </div>
+  </section>`;
   writePage(path.join(cat.dir, 'index.html'), {
     active: cat.dir,
     title: cat.titleFn(cat.items.length),
     description: cat.descFn(cat.items.length),
     url,
     content,
-    ld: itemListLd(cat.h1, url, cat.items),
+    ld: itemListLd(cat.h1, cat, cat.items),
   });
   console.log(`hub  /${cat.dir}/  (${cat.items.length} items)`);
 }
@@ -345,7 +410,7 @@ function downloadButtons(cat, it) {
   if (cat.id === 'packs') {
     const btn = (href, icon, label, small) => href
       ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener" class="pack-download-btn available" data-dl="packs" data-name="${escapeHtml(it.name)}"><i class="ph-fill ${icon}"></i> ${label}<small>${small}</small></a>`
-      : `<div class="pack-download-btn disabled"><i class="ph-fill ${icon}"></i> ${label}<small>به زودی</small></div>`;
+      : `<div class="pack-download-btn disabled"><i class="ph-fill ${icon}"></i> ${label}<small>در دسترس نیست</small></div>`;
     return `<div class="pack-download-buttons">
                 ${btn(it.java, 'ph-cube', 'دانلود جاوا', 'MINECRAFT JAVA EDITION')}
                 ${btn(it.bedrock, 'ph-cube-transparent', 'دانلود بدراک', 'MINECRAFT BEDROCK')}
@@ -354,19 +419,19 @@ function downloadButtons(cat, it) {
   if (cat.id === 'films') {
     return it.link
       ? `<a href="${escapeHtml(it.link)}" target="_blank" rel="noopener" class="mod-download-btn available"><i class="ph-fill ph-play-circle"></i> مشاهده فیلم در آپارات</a>`
-      : `<div class="mod-download-btn disabled"><i class="ph-fill ph-play-circle"></i> به زودی</div>`;
+      : `<div class="mod-download-btn disabled"><i class="ph-fill ph-play-circle"></i> در دسترس نیست</div>`;
   }
   const dlCat = cat.id; // mods | shaders
   return it.file
     ? `<a href="${escapeHtml(it.file)}" target="_blank" rel="noopener" class="mod-download-btn available" data-dl="${dlCat}" data-name="${escapeHtml(it.name)}"><i class="ph-fill ${cat.dlIcon}"></i> دانلود مستقیم</a>`
-    : `<div class="mod-download-btn disabled"><i class="ph-fill ${cat.dlIcon}"></i> به زودی</div>`;
+    : `<div class="mod-download-btn disabled"><i class="ph-fill ${cat.dlIcon}"></i> در دسترس نیست</div>`;
 }
 
 function relatedCards(cat, currentIdx) {
   const others = cat.items.filter((_, i) => i !== currentIdx).slice(0, 8);
   if (others.length === 0) return '';
-  return `<div class="catalog-heading" style="margin-top:40px;"><h2>${escapeHtml(cat.label + ' دیگر')} </h2><p>از آرشیو پک کرفت ببین:</p></div>
-        <div class="packs-grid" style="display:grid;">\n${others.map((it, i) => hubCard(cat, it, i)).join('\n')}\n</div>`;
+  return `<div class="section-heading"><h2>سایر ${cat.label}</h2><a href="/${cat.dir}/">مشاهده همه <i class="ph ph-arrow-left"></i></a></div>
+        <div class="packs-grid">${others.map(it => hubCard(cat, it)).join('\n')}</div>`;
 }
 
 function breadcrumbLd(cat, name, url) {
@@ -407,19 +472,23 @@ for (const cat of CATS) {
       }));
     }
     const content = `${crumbHtml(cat, name)}
-        <div class="catalog-heading"><div class="page-eyebrow">${cat.eyebrow}</div><h1>${escapeHtml(cat.itemH1Fn(name))}</h1></div>
-        <div class="detail-card">
-            <div class="detail-hero">
-                ${itemIcon(it, 'ph-package pack-detail-icon', 'pack-detail-icon-img')}
-                <div class="detail-titles">
-                    <span class="detail-code">جزئیات ${escapeHtml(cat.labelSingular)}</span>
-                    <h2>${escapeHtml(name)}</h2>
-                </div>
+        <article class="detail-card" data-category="${cat.id}">
+            ${artwork(cat, it, true)}
+            <div class="detail-body">
+              <div class="detail-tools">
+                <a href="/${cat.dir}/" class="page-eyebrow">${cat.label}</a>
+                ${saveButton()}
+              </div>
+              <h1>${escapeHtml(cat.itemH1Fn(name))}</h1>
+              <div class="item-badges">${badges(cat, it)}${it.featured ? '<span class="featured-badge"><i class="ph ph-medal"></i> انتخاب سردبیر</span>' : ''}</div>
+              ${it.description && it.description !== name ? `<p class="pack-item-desc" dir="auto">${escapeHtml(it.description)}</p>` : ''}
+              ${downloadButtons(cat, it)}
+              <div class="detail-links">
+                ${cat.id === 'films' ? '' : '<a href="/#guide"><i class="ph ph-book-open-text"></i> راهنمای نصب</a>'}
+                <button type="button" data-share hidden><i class="ph ph-copy"></i> کپی لینک</button>
+              </div>
             </div>
-            <div class="detail-badges">${testedBadge(it)} ${featuredBadge(it)}${cat.id !== 'films' ? ' ' + compatBadge(it) : ''}</div>
-            ${it.description ? `<p class="pack-item-desc" style="padding:8px 4px;line-height:2;">${escapeHtml(it.description)}</p>` : ''}
-            ${downloadButtons(cat, it)}
-        </div>
+        </article>
         ${relatedCards(cat, idx)}`;
     writePage(path.join(cat.dir, it._slug, 'index.html'), {
       active: cat.dir,
@@ -428,7 +497,7 @@ for (const cat of CATS) {
       url,
       image: img ? img : undefined,
       content,
-      ld: ldParts.join('\n    '),
+      ld: '[' + ldParts.join(',') + ']',
     });
   });
   console.log(`items  /${cat.dir}/<slug>/  (${cat.items.length} pages)`);
@@ -454,7 +523,7 @@ console.log('sitemap.xml with', urls.length, 'URLs');
 const sections = CATS.map(c => `- [آرشیو ${c.label}](https://packcraft.ir/${c.dir}/): ${faDigits(c.items.length)} ${c.label} با صفحه اختصاصی برای هر آیتم`).join('\n');
 const llms = `# PackCraft (پک کرفت)
 
-> مرجع تخصصی فارسی دانلود ریسورس پک، مود، شیدر و محتوای ویدیویی بازی Minecraft برای نسخه‌های Java و Bedrock. تمام فایل‌ها تست‌شده و رایگان هستند.
+> مرجع تخصصی فارسی دانلود ریسورس پک، مود، شیدر و محتوای ویدیویی بازی Minecraft برای نسخه‌های Java و Bedrock. وضعیت تست هر فایل در صفحهٔ آن نمایش داده می‌شود.
 
 سایت: ${SITE}/
 زبان: فارسی (fa)

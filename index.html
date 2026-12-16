@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>پک کرفت | مرجع تخصصی دانلود ریسورس پک، مود و شیدر ماینکرفت</title>
-    <meta name="description" content="پک کرفت — مرجع مدرن و تخصصی دانلود انواع ریسورس پک، مود، شیدر و آموزش‌های ماینکرفت برای نسخه جاوا و بدراک. تست‌شده، سریع و کاملاً رایگان.">
+    <meta name="description" content="پک کرفت — مرجع مدرن و تخصصی دانلود انواع ریسورس پک، مود، شیدر و آموزش‌های ماینکرفت برای نسخه جاوا و بدراک. سریع و کاملاً رایگان.">
     <link rel="canonical" href="https://packcraft.ir/">
     <meta name="theme-color" content="#060911">
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7fc">
@@ -15,11 +15,11 @@
     <meta property="og:locale" content="fa_IR">
     <meta property="og:url" content="https://packcraft.ir/">
     <meta property="og:title" content="پک کرفت | مرجع تخصصی دانلود ریسورس پک، مود و شیدر ماینکرفت">
-    <meta property="og:description" content="دانلود جدیدترین و بهترین ریسورس پک‌ها، مودها و شیدرهای ماینکرفت برای جاوا و بدراک — تست‌شده و بدون معطلی.">
+    <meta property="og:description" content="دانلود جدیدترین و بهترین ریسورس پک‌ها، مودها و شیدرهای ماینکرفت برای جاوا و بدراک با لینک مستقیم.">
     <meta property="og:image" content="https://packcraft.ir/world.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="پک کرفت | مرجع تخصصی دانلود ریسورس پک، مود و شیدر ماینکرفت">
-    <meta name="twitter:description" content="دانلود جدیدترین و بهترین ریسورس پک‌ها، مودها و شیدرهای ماینکرفت برای جاوا و بدراک — تست‌شده و بدون معطلی.">
+    <meta name="twitter:description" content="دانلود جدیدترین و بهترین ریسورس پک‌ها، مودها و شیدرهای ماینکرفت برای جاوا و بدراک با لینک مستقیم.">
     <meta name="twitter:image" content="https://packcraft.ir/world.png">
 
     <!-- Structured Data (JSON-LD) -->
@@ -93,11 +93,8 @@
     </script>
 
     <!-- Icons & Typography -->
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+    <link rel="icon" type="image/webp" href="/assets/brand.webp">
+    <link rel="preload" href="/fonts/vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
     <!-- تعیین تم (روشن/تاریک) پیش از رندر اولیه -->
     <script>
         (function () {
@@ -111,45 +108,27 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/style.css?v=valley1">
 </head>
 <body>
     <a href="#main-content" class="skip-link">رفتن به محتوای اصلی</a>
 
-    <!-- لایه‌های زیرین پس‌زمینه شیشه‌ای و انیمیشن محیطی -->
-    <div class="fixed-bg" aria-hidden="true">
-        <span class="cinema-atmosphere"></span>
-        <span class="cinema-architecture"></span>
-        <span class="cinema-floor"></span>
-        <span class="cinema-vignette"></span>
-        <div class="floating-cubes">
-            <span class="f-cube c1"></span>
-            <span class="f-cube c2"></span>
-            <span class="f-cube c3"></span>
-            <span class="f-cube c4"></span>
-            <span class="f-cube c5"></span>
-            <span class="f-cube c6"></span>
-        </div>
-    </div>
-
-    <!-- هدر شیشه‌ای شناور -->
     <div class="header-shell" id="header-shell">
         <header id="site-header">
             <a href="/" class="logo-section" aria-label="پک کرفت — صفحه اصلی">
                 <span class="logo-badge">
-                    <img src="/logo.png" alt="پک کرفت" width="36" height="36">
+                    <img src="/assets/brand.webp" alt="پک کرفت" width="36" height="36">
                 </span>
                 <span class="brand-text">
-                    <span class="brand-name">PackCraft</span>
-                    <span class="brand-tagline">مرجع تخصصی ماینکرفت</span>
+                    <span class="brand-name">Pack<b>Craft</b></span>
                 </span>
             </a>
 
             <div class="nav-wrapper" id="nav-wrapper">
                 <nav aria-label="ناوبری اصلی">
                     <ul>
-                        <li><a href="/" class="nav-link active"><i class="ph ph-house" aria-hidden="true"></i><span>صفحه اصلی</span></a></li>
-                        <li><a href="/resource-packs/" class="nav-link"><i class="ph ph-package" aria-hidden="true"></i><span>ریسورس پک‌ها</span></a></li>
+                        <li><a href="/" class="nav-link active" aria-current="page"><i class="ph ph-house" aria-hidden="true"></i><span>خانه</span></a></li>
+                        <li><a href="/resource-packs/" class="nav-link"><i class="ph ph-package" aria-hidden="true"></i><span>ریسورس‌پک‌ها</span></a></li>
                         <li><a href="/mods/" class="nav-link"><i class="ph ph-puzzle-piece" aria-hidden="true"></i><span>مودها</span></a></li>
                         <li><a href="/shaders/" class="nav-link"><i class="ph ph-sparkle" aria-hidden="true"></i><span>شیدرها</span></a></li>
                         <li><a href="/videos/" class="nav-link"><i class="ph ph-video-camera" aria-hidden="true"></i><span>ویدیوها</span></a></li>
@@ -161,9 +140,12 @@
             </div>
 
             <div class="header-actions">
+                <button type="button" class="saved-open" aria-label="ذخیره‌شده‌ها" title="ذخیره‌شده‌ها" aria-haspopup="dialog" hidden>
+                    <span class="bookmark" aria-hidden="true"></span><span>ذخیره‌شده‌ها</span>
+                </button>
                 <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تغییر حالت روشن و تاریک" title="حالت روشن / تاریک">
-                    <i class="ph-fill ph-moon theme-icon-dark"></i>
-                    <i class="ph-fill ph-sun theme-icon-light"></i>
+                    <i class="ph-fill ph-sun theme-icon-dark"></i>
+                    <i class="ph-fill ph-moon theme-icon-light"></i>
                 </button>
                 <button id="nav-toggle" class="nav-toggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="nav-wrapper">
                     <i class="ph-bold ph-list"></i>
@@ -178,117 +160,221 @@
         <!-- تب ۱: صفحه اصلی -->
         <div id="home" class="tab-section active-tab">
 
-            <!-- هیرو فرماندهی سینمایی -->
             <section class="hero-scene" aria-label="معرفی پک کرفت">
-                <div class="hero-backdrop" aria-hidden="true">
-                    <span class="hero-sky"></span>
-                    <span class="hero-terrain"></span>
-                    <span class="hero-vignette"></span>
+                <div class="landscape" aria-hidden="true">
+                    <img src="/assets/valley.webp" alt="" width="2042" height="770" fetchpriority="high">
+                    <span class="fireflies"></span>
                 </div>
-
                 <div class="hero-content">
-                    <div class="hero-eyebrow">
-                        <span class="hero-chip"><i class="ph ph-puzzle-piece" aria-hidden="true"></i>یک دنیا امکان تازه</span>
-                        <span class="hero-chip"><i class="ph ph-cube" aria-hidden="true"></i>جاوا + بدراک</span>
+                    <div class="overline"><span class="pixels" aria-hidden="true"></span>مرجع فارسی ماینکرفت</div>
+                    <h1 class="hero-title">ماینکرفت،<br><span>به سبک خودت</span></h1>
+                    <p class="hero-lead">دانلود مود، ریسورس‌پک و شیدر برای جاوا و بدراک</p>
+                    <div class="hero-search" role="search">
+                        <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="hero-search" placeholder="دنبال چی می‌گردی؟" autocomplete="off" aria-label="جستجو در همه دسته‌ها" role="combobox" aria-controls="hero-search-results" aria-expanded="false" aria-autocomplete="list">
+                        <kbd aria-hidden="true">/</kbd>
+                        <button type="button" class="search-go" aria-label="جستجو"><i class="ph ph-arrow-left" aria-hidden="true"></i></button>
+                        <div class="hero-search-results" id="hero-search-results" role="listbox" aria-label="نتایج جستجو" hidden></div>
                     </div>
-
-                    <h1 class="hero-title">ماینکرفت،<br><span>به سبک خودت.</span></h1>
-
-                    <p class="hero-lead">مود بعدیِ دنیای تو، اینجاست. مودها، ریسورس پک‌ها و شیدرهای ماینکرفت را پیدا کن، سازگاری‌شان را ببین و به سبک خودت بازی کن.</p>
-
-                    <div class="hero-search">
-                        <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
-                        <input type="search" id="hero-search" placeholder="نام مود، پک یا شیدر…" autocomplete="off" aria-label="جستجوی سریع در پک‌ها، مودها، شیدرها و فیلم‌ها" aria-controls="hero-search-results" aria-expanded="false">
-                        <span class="hero-search-hint" aria-hidden="true">/</span>
-                        <div class="hero-search-results" id="hero-search-results" aria-label="نتایج جستجو" aria-live="polite"></div>
+                    <div class="quick"><span>امتحان کن</span>
+                        <button type="button">اسکای بلاک</button>
+                        <button type="button">RTX</button>
+                        <button type="button">پارکور</button>
                     </div>
-
-                    <div class="hero-actions">
-                        <a href="/mods/" class="hero-cta is-primary">
-                            <i class="ph-fill ph-puzzle-piece" aria-hidden="true"></i>پیدا کردن مود بعدی
-                        </a>
-                        <a href="#guide" class="hero-cta is-ghost" onclick="openTab('guide');">
-                            <i class="ph-fill ph-book-open-text" aria-hidden="true"></i>راهنمای نصب مود
-                        </a>
-                    </div>
-
-                    <div class="hero-stats is-ready" id="hero-stats">
-                        <div class="hero-stat"><span class="hero-stat-num" id="stat-packs">۰</span><span class="hero-stat-label">ریسورس پک</span></div>
-                        <div class="hero-stat"><span class="hero-stat-num" id="stat-mods">۰</span><span class="hero-stat-label">مود</span></div>
-                        <div class="hero-stat"><span class="hero-stat-num" id="stat-shaders">۰</span><span class="hero-stat-label">شیدر</span></div>
-                        <div class="hero-stat"><span class="hero-stat-num" id="stat-films">۰</span><span class="hero-stat-label">ویدیو</span></div>
-                    </div>
-                </div>
-
-                <div class="hero-art" aria-hidden="true">
-                    <span class="world-coordinates">OVERWORLD / V2</span>
-                    <img class="world-art" src="world.png" alt="" width="620" height="540" fetchpriority="high">
-                    <span class="world-label">A NEW WORLD AWAITS</span>
-                    <span class="hero-footnote">X: 128 / Y: 64 / Z: 256</span>
                 </div>
             </section>
 
-            <div class="section-heading">
-                <div>
-                    <h2>ماجراجویی از اینجا شروع می‌شه</h2>
-                    <p>هر چیزی که برای دگرگون کردن دنیای خودت نیاز داری.</p>
-                </div>
-                <span>EXPLORE ARCHIVES</span>
-            </div>
-
-            <!-- آرشیوها: ۴ کارت شیشه‌ای اصلی -->
-            <div class="prime-grid">
-                <a href="/resource-packs/" class="card cat-resource" id="card2">
-                    <div class="card-glow-wrapper"><div class="card-glow"></div></div>
-                    <div class="card-graphic">
-                        <i class="ph ph-paint-brush-broad"></i>
-                    </div>
-                    <div class="card-info">
-                        <span class="card-meta"><span class="card-tag">آرشیو گرافیکی</span></span>
-                        <h2 class="card-title">ریسورس پک‌ها <i class="ph-bold ph-arrow-left"></i></h2>
-                        <p class="card-desc">بافت‌های تازه، وضوح بالاتر و جزئیات چشم‌نواز؛ ظاهری کاملاً نو برای بلوک‌ها و آیتم‌های دنیای تو.</p>
-                    </div>
-                </a>
-
-                <a href="/mods/" class="card cat-mods" id="card3">
-                    <div class="card-glow-wrapper"><div class="card-glow"></div></div>
-                    <div class="card-graphic">
-                        <i class="ph ph-puzzle-piece"></i>
-                    </div>
-                    <div class="card-info">
-                        <span class="card-meta"><span class="card-tag">افزونه‌های بازی</span></span>
-                        <h2 class="card-title">مودها <i class="ph-bold ph-arrow-left"></i></h2>
-                        <p class="card-desc">ماشین‌ها، اسلحه‌ها، غول‌های تازه و امکانات نامحدود گیم‌پلی برای یک تجربه مهیج و متفاوت.</p>
-                    </div>
-                </a>
-
-                <a href="/shaders/" class="card cat-shaders" id="card4">
-                    <div class="card-glow-wrapper"><div class="card-glow"></div></div>
-                    <div class="card-graphic">
-                        <i class="ph ph-sparkle"></i>
-                    </div>
-                    <div class="card-info">
-                        <span class="card-meta"><span class="card-tag">گرافیک سینمایی</span></span>
-                        <h2 class="card-title">شیدرها <i class="ph-bold ph-arrow-left"></i></h2>
-                        <p class="card-desc">نورپردازی واقع‌گرایانه، بازتاب آب، تکان برگ‌ها و سایه‌های پویا که ماینکرفت را به یک اثر هنری تبدیل می‌کنند.</p>
-                    </div>
-                </a>
-
-                <a href="#guide" class="card cat-guide" id="card6" onclick="openTab('guide');">
-                    <div class="card-glow-wrapper"><div class="card-glow"></div></div>
-                    <div class="card-graphic">
-                        <i class="ph ph-book-open-text"></i>
-                    </div>
-                    <div class="card-info">
-                        <span class="card-meta"><span class="card-tag">قدم‌به‌قدم</span></span>
-                        <h2 class="card-title">راهنمای نصب <i class="ph-bold ph-arrow-left"></i></h2>
-                        <p class="card-desc">از لودرهای Forge و Fabric تا افزونه‌های mcaddon بدراک، بدون کرش و قدم‌به‌قدم کنارت هستیم.</p>
-                    </div>
-                </a>
-            </div>
-
-            <!-- featured-mods:start -->
-            <!-- featured-mods:end -->
+            <!-- catalog:start -->
+  <nav class="topics" aria-label="دسته‌بندی‌ها">
+    <a class="topic" data-category="mods" href="/mods/">
+      <div><h2>مودها</h2>
+      <span>۱۱۵ مود <i class="ph ph-arrow-left"></i></span></div>
+      <img src="/assets/mods.svg" width="88" height="88" alt="">
+    </a>
+    <a class="topic" data-category="packs" href="/resource-packs/">
+      <div><h2>ریسورس‌پک‌ها</h2>
+      <span>۳۲ پک <i class="ph ph-arrow-left"></i></span></div>
+      <img src="/assets/packs.svg" width="88" height="88" alt="">
+    </a>
+    <a class="topic" data-category="shaders" href="/shaders/">
+      <div><h2>شیدرها</h2>
+      <span>۳۶ شیدر <i class="ph ph-arrow-left"></i></span></div>
+      <img src="/assets/shaders.svg" width="88" height="88" alt="">
+    </a>
+    <a class="topic" data-category="films" href="/videos/">
+      <div><h2>ویدیوها</h2>
+      <span>۷ ویدیو <i class="ph ph-arrow-left"></i></span></div>
+      <img src="/assets/films.svg" width="88" height="88" alt="">
+    </a>
+  </nav>
+  <section aria-labelledby="featured-title">
+    <div class="section-heading">
+      <h2 id="featured-title"><i class="ph ph-sparkle"></i>مودهای منتخب</h2>
+      <div class="rail-actions">
+        <a href="/mods/">همهٔ مودها <i class="ph ph-arrow-left"></i></a>
+        <button type="button" aria-label="قبلی" data-step="1" hidden><i class="ph ph-arrow-right"></i></button>
+        <button type="button" aria-label="بعدی" data-step="-1" hidden><i class="ph ph-arrow-left"></i></button>
+      </div>
+    </div>
+    <div class="rail"><article class="tile" data-editions="bedrock" data-tested="true" data-featured="true">
+      <a href="/mods/%D9%85%D9%88%D8%AF-%D8%A7%D9%86%D9%85%DB%8C%D8%B4%D9%86-%D9%85%D8%A7%DB%8C%D9%86%DA%A9%D8%B1%D8%A7%D9%81%D8%AA-smooth-moves/" class="tile-link">
+        <div class="cover" data-category="mods"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/(مود انمیشن ماینکرافت) Smooth moves/IMG_20261012_201307_829.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>(مود انمیشن ماینکرافت) Smooth moves</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار بدراک</span></div>
+          <p class="pack-item-desc">بدراک ۱.۲۶.۳۰ به بالا</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      <span class="pick"><i class="ph ph-medal"></i> منتخب</span>
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="true">
+      <a href="/mods/1000%D9%85%D8%A7%D9%85%D9%88%D8%B1%DB%8C%D8%AA/" class="tile-link">
+        <div class="cover" data-category="mods"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/1000ماموریت/photo_2026-07-23_09-15-54.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>1000ماموریت</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک</span></div>
+          <p class="pack-item-desc">نسخه 1.12به بالا</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      <span class="pick"><i class="ph ph-medal"></i> منتخب</span>
+    </article>
+<article class="tile" data-editions="java" data-tested="true" data-featured="true">
+      <a href="/mods/fabric-api/" class="tile-link">
+        <div class="cover" data-category="mods"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/Fabric%20Api/images.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>Fabric Api</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با جاوا</span></div>
+          <p class="pack-item-desc">پیش نیاز مود های جاوا - نسخه 1.21.1</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      <span class="pick"><i class="ph ph-medal"></i> منتخب</span>
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="true">
+      <a href="/mods/lucky-skyblock/" class="tile-link">
+        <div class="cover" data-category="mods"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/Lucky-SkyBlock/com.StusioCraftStudio.LuckySkyBlock_444bdf4d-51f9-4afd-812e-53235a2ab064.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>Lucky-SkyBlock</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار بدراک</span></div>
+          <p class="pack-item-desc">بدراک 1.20 به بالا</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      <span class="pick"><i class="ph ph-medal"></i> منتخب</span>
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="true">
+      <a href="/mods/physics-%D9%81%DB%8C%D8%B2%DB%8C%DA%A9-%D9%85%D8%A7%DB%8C%D9%86%DA%A9%D8%B1%D8%A7%D9%81%D8%AA/" class="tile-link">
+        <div class="cover" data-category="mods"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/Physics (فیزیک ماینکرافت )/Screenshot_۲۰۲۶۱۰۰۷-۲۱۴۴۱۰_Video Player.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>Physics (فیزیک ماینکرافت )</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار بدراک</span></div>
+          
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      <span class="pick"><i class="ph ph-medal"></i> منتخب</span>
+    </article>
+<article class="tile" data-editions="java" data-tested="true" data-featured="true">
+      <a href="/mods/automobility-%D8%AE%D9%88%D8%AF%D8%B1%D9%88/" class="tile-link">
+        <div class="cover" data-category="mods"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/automobility (خودرو)/638352189201716584.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>automobility (خودرو)</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با جاوا</span></div>
+          <p class="pack-item-desc">نسخه 1.21.1 - نیازمند fabric api</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      <span class="pick"><i class="ph ph-medal"></i> منتخب</span>
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="true">
+      <a href="/mods/%D8%A2%D8%B2%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D8%B1%DA%A9%DB%8C%D8%A8-%D9%85%D8%A7%D8%A8/" class="tile-link">
+        <div class="cover" data-category="mods"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/آزمایشگاه ترکیب ماب/photo_2026-01-31_21-21-08.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>آزمایشگاه ترکیب ماب</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار بدراک</span></div>
+          <p class="pack-item-desc">بدراک 1.20 به بالا</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      <span class="pick"><i class="ph ph-medal"></i> منتخب</span>
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="true">
+      <a href="/mods/%D8%A7%D9%86%DA%AF%D9%84-%D9%87%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9/" class="tile-link">
+        <div class="cover" data-category="mods"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/انگل های کودک/baby-parasites-png.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>انگل های کودک</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار بدراک</span></div>
+          <p class="pack-item-desc">بدراک۱.۲۶.۳۰ به بالا</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      <span class="pick"><i class="ph ph-medal"></i> منتخب</span>
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="true">
+      <a href="/mods/%D8%A7%DA%A9%D8%B4%D9%86-%D8%A7%D9%86%D8%AF-%D8%A7%D8%B3%D8%AA%D8%A7%D9%81-1-3/" class="tile-link">
+        <div class="cover" data-category="mods"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/اکشن اند استاف 1.3/actionsandstuff_Thumbnail_0-1.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>اکشن اند استاف 1.3</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار بدراک</span></div>
+          <p class="pack-item-desc">بدراک 1.21.50 به بالا</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      <span class="pick"><i class="ph ph-medal"></i> منتخب</span>
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="true">
+      <a href="/mods/%D8%A7%DA%A9%D8%B4%D9%86-%D8%A7%D9%86%D8%AF-%D8%A7%D8%B3%D8%AA%D8%A7%D9%81-%D9%86%D8%B3%D8%AE%D9%87-1-11/" class="tile-link">
+        <div class="cover" data-category="mods"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/اکشن اند استاف نسخه 1.11/IMG_11db2c54-a7db-4e05-83f5-892e3cf395a3.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>اکشن اند استاف نسخه 1.11</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار بدراک</span></div>
+          <p class="pack-item-desc">بدراک 1.26.30 به بالا</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      <span class="pick"><i class="ph ph-medal"></i> منتخب</span>
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="true">
+      <a href="/mods/%D8%A7%DA%A9%D8%B4%D9%86-%D8%A7%D9%86%D8%AF-%D8%A7%D8%B3%D8%AA%D8%A7%D9%81-%D9%86%D8%B3%D8%AE%D9%87-1-12/" class="tile-link">
+        <div class="cover" data-category="mods"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/اکشن اند استاف نسخه 1.12/IMG_20261007_120107_236-768x432.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>اکشن اند استاف نسخه 1.12</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار بدراک</span></div>
+          <p class="pack-item-desc">بدراک1.26.50 به بالا</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      <span class="pick"><i class="ph ph-medal"></i> منتخب</span>
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="true">
+      <a href="/mods/%D8%A7%DA%A9%D8%B4%D9%86-%D8%A7%D9%86%D8%AF-%D8%A7%D8%B3%D8%AA%D8%A7%D9%81-%D9%86%D8%B3%D8%AE%D9%87-1-13-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%AA%D8%B1%DB%8C%D9%86-%D9%86%D8%B3%D8%AE%D9%87/" class="tile-link">
+        <div class="cover" data-category="mods"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/اکشن اند استاف نسخه 1.13 (جدید ترین نسخه )/actionsandstuff_Thumbnail_0-1.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>اکشن اند استاف نسخه 1.13 (جدید ترین نسخه )</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار بدراک</span></div>
+          <p class="pack-item-desc">بدراک1.26.50 به بالا</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      <span class="pick"><i class="ph ph-medal"></i> منتخب</span>
+    </article></div>
+  </section>
+  <script type="application/json" id="catalog-index">[{"title":"(مود انمیشن ماینکرافت) Smooth moves","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%A7%D9%86%D9%85%DB%8C%D8%B4%D9%86-%D9%85%D8%A7%DB%8C%D9%86%DA%A9%D8%B1%D8%A7%D9%81%D8%AA-smooth-moves/","description":"بدراک ۱.۲۶.۳۰ به بالا","edition":"سازگار بدراک"},{"title":"++RPG","category":"مود","href":"/mods/rpg/","description":"بدراک ۱.۲۶.۵۲ به بالا","edition":"سازگار بدراک"},{"title":"1000ماموریت","category":"مود","href":"/mods/1000%D9%85%D8%A7%D9%85%D9%88%D8%B1%DB%8C%D8%AA/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Fabric Api","category":"مود","href":"/mods/fabric-api/","description":"پیش نیاز مود های جاوا - نسخه 1.21.1","edition":"سازگار با جاوا"},{"title":"Lucky-SkyBlock","category":"مود","href":"/mods/lucky-skyblock/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"Physics (فیزیک ماینکرافت )","category":"مود","href":"/mods/physics-%D9%81%DB%8C%D8%B2%DB%8C%DA%A9-%D9%85%D8%A7%DB%8C%D9%86%DA%A9%D8%B1%D8%A7%D9%81%D8%AA/","description":"","edition":"سازگار بدراک"},{"title":"automobility (خودرو)","category":"مود","href":"/mods/automobility-%D8%AE%D9%88%D8%AF%D8%B1%D9%88/","description":"نسخه 1.21.1 - نیازمند fabric api","edition":"سازگار با جاوا"},{"title":"continuity","category":"مود","href":"/mods/continuity/","description":"نسخه 1.21.1","edition":"سازگار با جاوا"},{"title":"create","category":"مود","href":"/mods/create/","description":"ماد معروف کریت نسخه 1.21.1 نعو  فورج","edition":"جاوا"},{"title":"آرمور های ماب ها","category":"مود","href":"/mods/%D8%A2%D8%B1%D9%85%D9%88%D8%B1-%D9%87%D8%A7%DB%8C-%D9%85%D8%A7%D8%A8-%D9%87%D8%A7/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"آزمایشگاه ترکیب ماب","category":"مود","href":"/mods/%D8%A2%D8%B2%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D8%B1%DA%A9%DB%8C%D8%A8-%D9%85%D8%A7%D8%A8/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"آیرون من","category":"مود","href":"/mods/%D8%A2%DB%8C%D8%B1%D9%88%D9%86-%D9%85%D9%86/","description":"","edition":"سازگار با بدراک"},{"title":"ارابه های خفن (horse carts )","category":"مود","href":"/mods/%D8%A7%D8%B1%D8%A7%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%AE%D9%81%D9%86-horse-carts/","description":"بدراک ۱.۲۶ به بالا","edition":"سازگار بدراک"},{"title":"استراکچر های جدید","category":"مود","href":"/mods/%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%DA%A9%DA%86%D8%B1-%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"اسلندرمن","category":"مود","href":"/mods/%D8%A7%D8%B3%D9%84%D9%86%D8%AF%D8%B1%D9%85%D9%86/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"اسکای بلاک ماب های جهش یافته","category":"مود","href":"/mods/%D8%A7%D8%B3%DA%A9%D8%A7%DB%8C-%D8%A8%D9%84%D8%A7%DA%A9-%D9%85%D8%A7%D8%A8-%D9%87%D8%A7%DB%8C-%D8%AC%D9%87%D8%B4-%DB%8C%D8%A7%D9%81%D8%AA%D9%87/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"اسکیل پوینت های جدید","category":"مود","href":"/mods/%D8%A7%D8%B3%DA%A9%DB%8C%D9%84-%D9%BE%D9%88%DB%8C%D9%86%D8%AA-%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"انواع اسلحه","category":"مود","href":"/mods/%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D8%A7%D8%B3%D9%84%D8%AD%D9%87/","description":"نسخه  1.21.120.20 به بالا","edition":"سازگار با بدراک"},{"title":"انواع اژدها","category":"مود","href":"/mods/%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D8%A7%DA%98%D8%AF%D9%87%D8%A7/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"انواع ماب های ترسناک جهش یافته","category":"مود","href":"/mods/%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D9%85%D8%A7%D8%A8-%D9%87%D8%A7%DB%8C-%D8%AA%D8%B1%D8%B3%D9%86%D8%A7%DA%A9-%D8%AC%D9%87%D8%B4-%DB%8C%D8%A7%D9%81%D8%AA%D9%87/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"انواع هواپیما و هلیکوپتر","category":"مود","href":"/mods/%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D9%87%D9%88%D8%A7%D9%BE%DB%8C%D9%85%D8%A7-%D9%88-%D9%87%D9%84%DB%8C%DA%A9%D9%88%D9%BE%D8%AA%D8%B1/","description":"سازگار با نسخه 1.12.2 به بالا","edition":"سازگار با جاوا"},{"title":"انواع وسیله نقلیه","category":"مود","href":"/mods/%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D9%88%D8%B3%DB%8C%D9%84%D9%87-%D9%86%D9%82%D9%84%DB%8C%D9%87/","description":"نسخه 1.20 به بالا","edition":"سازگار با بدراک"},{"title":"انواع پل","category":"مود","href":"/mods/%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D9%BE%D9%84/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"انواع کریپر","category":"مود","href":"/mods/%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%DA%A9%D8%B1%DB%8C%D9%BE%D8%B1/","description":"بدراک 1.21.40 به بالا","edition":"سازگار بدراک"},{"title":"انگل های کودک","category":"مود","href":"/mods/%D8%A7%D9%86%DA%AF%D9%84-%D9%87%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9/","description":"بدراک۱.۲۶.۳۰ به بالا","edition":"سازگار بدراک"},{"title":"اکشن اند استاف 1.3","category":"مود","href":"/mods/%D8%A7%DA%A9%D8%B4%D9%86-%D8%A7%D9%86%D8%AF-%D8%A7%D8%B3%D8%AA%D8%A7%D9%81-1-3/","description":"بدراک 1.21.50 به بالا","edition":"سازگار بدراک"},{"title":"اکشن اند استاف نسخه 1.11","category":"مود","href":"/mods/%D8%A7%DA%A9%D8%B4%D9%86-%D8%A7%D9%86%D8%AF-%D8%A7%D8%B3%D8%AA%D8%A7%D9%81-%D9%86%D8%B3%D8%AE%D9%87-1-11/","description":"بدراک 1.26.30 به بالا","edition":"سازگار بدراک"},{"title":"اکشن اند استاف نسخه 1.12","category":"مود","href":"/mods/%D8%A7%DA%A9%D8%B4%D9%86-%D8%A7%D9%86%D8%AF-%D8%A7%D8%B3%D8%AA%D8%A7%D9%81-%D9%86%D8%B3%D8%AE%D9%87-1-12/","description":"بدراک1.26.50 به بالا","edition":"سازگار بدراک"},{"title":"اکشن اند استاف نسخه 1.13 (جدید ترین نسخه )","category":"مود","href":"/mods/%D8%A7%DA%A9%D8%B4%D9%86-%D8%A7%D9%86%D8%AF-%D8%A7%D8%B3%D8%AA%D8%A7%D9%81-%D9%86%D8%B3%D8%AE%D9%87-1-13-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%AA%D8%B1%DB%8C%D9%86-%D9%86%D8%B3%D8%AE%D9%87/","description":"بدراک1.26.50 به بالا","edition":"سازگار بدراک"},{"title":"بطری زمانی یا تمپورال (temporal bottle)","category":"مود","href":"/mods/%D8%A8%D8%B7%D8%B1%DB%8C-%D8%B2%D9%85%D8%A7%D9%86%DB%8C-%DB%8C%D8%A7-%D8%AA%D9%85%D9%BE%D9%88%D8%B1%D8%A7%D9%84-temporal-bottle/","description":"بدراک ۱.۲۶.۳۰ به بالا","edition":"سازگار بدراک"},{"title":"بلاک جادویی","category":"مود","href":"/mods/%D8%A8%D9%84%D8%A7%DA%A9-%D8%AC%D8%A7%D8%AF%D9%88%DB%8C%DB%8C/","description":"نسخه 1.12به بالا","edition":"سازگار بدراک"},{"title":"بوگاتی ویرون","category":"مود","href":"/mods/%D8%A8%D9%88%DA%AF%D8%A7%D8%AA%DB%8C-%D9%88%DB%8C%D8%B1%D9%88%D9%86/","description":"نسخه  1.21.120.20 به بالا","edition":"سازگار با بدراک"},{"title":"تبدیل روستا به شهر","category":"مود","href":"/mods/%D8%AA%D8%A8%D8%AF%DB%8C%D9%84-%D8%B1%D9%88%D8%B3%D8%AA%D8%A7-%D8%A8%D9%87-%D8%B4%D9%87%D8%B1/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"تبدیل شدن به ماب ها","category":"مود","href":"/mods/%D8%AA%D8%A8%D8%AF%DB%8C%D9%84-%D8%B4%D8%AF%D9%86-%D8%A8%D9%87-%D9%85%D8%A7%D8%A8-%D9%87%D8%A7/","description":"","edition":"سازگار با بدراک"},{"title":"تفنگ لیزری","category":"مود","href":"/mods/%D8%AA%D9%81%D9%86%DA%AF-%D9%84%DB%8C%D8%B2%D8%B1%DB%8C/","description":"","edition":"سازگار با بدراک"},{"title":"توتم های قابل ساخت","category":"مود","href":"/mods/%D8%AA%D9%88%D8%AA%D9%85-%D9%87%D8%A7%DB%8C-%D9%82%D8%A7%D8%A8%D9%84-%D8%B3%D8%A7%D8%AE%D8%AA/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"تورچ در دست چپ","category":"مود","href":"/mods/%D8%AA%D9%88%D8%B1%DA%86-%D8%AF%D8%B1-%D8%AF%D8%B3%D8%AA-%DA%86%D9%BE/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"تورچ دست چپ","category":"مود","href":"/mods/%D8%AA%D9%88%D8%B1%DA%86-%D8%AF%D8%B3%D8%AA-%DA%86%D9%BE/","description":"بدراک 1.26.30","edition":"سازگار بدراک"},{"title":"تکسچرپک جدید و بسیار خفن برای بدوارز و پی وی پی","category":"مود","href":"/mods/%D8%AA%DA%A9%D8%B3%DA%86%D8%B1%D9%BE%DA%A9-%D8%AC%D8%AF%DB%8C%D8%AF-%D9%88-%D8%A8%D8%B3%DB%8C%D8%A7%D8%B1-%D8%AE%D9%81%D9%86-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A8%D8%AF%D9%88%D8%A7%D8%B1%D8%B2-%D9%88-%D9%BE%DB%8C-%D9%88%DB%8C-%D9%BE%DB%8C/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"تی ان تی های جدید","category":"مود","href":"/mods/%D8%AA%DB%8C-%D8%A7%D9%86-%D8%AA%DB%8C-%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF/","description":"نسخه 1.12به بالا","edition":"سازگار بدراک"},{"title":"جاودانگی سگ","category":"مود","href":"/mods/%D8%AC%D8%A7%D9%88%D8%AF%D8%A7%D9%86%DA%AF%DB%8C-%D8%B3%DA%AF/","description":"بدراک 1.26.30 به بالا","edition":"سازگار بدراک"},{"title":"جت پک","category":"مود","href":"/mods/%D8%AC%D8%AA-%D9%BE%DA%A9/","description":"نسخه  1.21.120.20 به بالا","edition":"سازگار با بدراک"},{"title":"خونه های زیبا و قابل ساخت در کرفتینگ","category":"مود","href":"/mods/%D8%AE%D9%88%D9%86%D9%87-%D9%87%D8%A7%DB%8C-%D8%B2%DB%8C%D8%A8%D8%A7-%D9%88-%D9%82%D8%A7%D8%A8%D9%84-%D8%B3%D8%A7%D8%AE%D8%AA-%D8%AF%D8%B1-%DA%A9%D8%B1%D9%81%D8%AA%DB%8C%D9%86%DA%AF/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"دایمنشن های جدید اور ها","category":"مود","href":"/mods/%D8%AF%D8%A7%DB%8C%D9%85%D9%86%D8%B4%D9%86-%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%A7%D9%88%D8%B1-%D9%87%D8%A7/","description":"بدراک ۱.۲۶ به بالا","edition":"سازگار بدراک"},{"title":"درخت ها میوه میدن","category":"مود","href":"/mods/%D8%AF%D8%B1%D8%AE%D8%AA-%D9%87%D8%A7-%D9%85%DB%8C%D9%88%D9%87-%D9%85%DB%8C%D8%AF%D9%86/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"دستگاه های ردستونی پیشرفته","category":"مود","href":"/mods/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D9%87%D8%A7%DB%8C-%D8%B1%D8%AF%D8%B3%D8%AA%D9%88%D9%86%DB%8C-%D9%BE%DB%8C%D8%B4%D8%B1%D9%81%D8%AA%D9%87/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"ردیاب آور ها","category":"مود","href":"/mods/%D8%B1%D8%AF%DB%8C%D8%A7%D8%A8-%D8%A2%D9%88%D8%B1-%D9%87%D8%A7/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"رندوم لوت بلاک ( Random Loot - Block)","category":"مود","href":"/mods/%D8%B1%D9%86%D8%AF%D9%88%D9%85-%D9%84%D9%88%D8%AA-%D8%A8%D9%84%D8%A7%DA%A9-random-loot---block/","description":"بدراک ۱.۲۶۰.۵۲","edition":"سازگار بدراک"},{"title":"ساخت اتاق گیمینگ و وسایل گیمینگ","category":"مود","href":"/mods/%D8%B3%D8%A7%D8%AE%D8%AA-%D8%A7%D8%AA%D8%A7%D9%82-%DA%AF%DB%8C%D9%85%DB%8C%D9%86%DA%AF-%D9%88-%D9%88%D8%B3%D8%A7%DB%8C%D9%84-%DA%AF%DB%8C%D9%85%DB%8C%D9%86%DA%AF/","description":"نسخه 1.20 به بالا","edition":"سازگار با بدراک"},{"title":"ساخت ماشین","category":"مود","href":"/mods/%D8%B3%D8%A7%D8%AE%D8%AA-%D9%85%D8%A7%D8%B4%DB%8C%D9%86/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"سروایوال در حباب (bio dame)","category":"مود","href":"/mods/%D8%B3%D8%B1%D9%88%D8%A7%DB%8C%D9%88%D8%A7%D9%84-%D8%AF%D8%B1-%D8%AD%D8%A8%D8%A7%D8%A8-bio-dame/","description":"بدراک 1.20  به بالا","edition":"سازگار بدراک"},{"title":"سپر های لجندی و بسیار قدرتمند","category":"مود","href":"/mods/%D8%B3%D9%BE%D8%B1-%D9%87%D8%A7%DB%8C-%D9%84%D8%AC%D9%86%D8%AF%DB%8C-%D9%88-%D8%A8%D8%B3%DB%8C%D8%A7%D8%B1-%D9%82%D8%AF%D8%B1%D8%AA%D9%85%D9%86%D8%AF/","description":"نسخه 1.12به بالا","edition":"سازگار بدراک"},{"title":"سگ جاودانه","category":"مود","href":"/mods/%D8%B3%DA%AF-%D8%AC%D8%A7%D9%88%D8%AF%D8%A7%D9%86%D9%87/","description":"نسخه 1.12به بالا","edition":"سازگار بدراک"},{"title":"سیب های جدید","category":"مود","href":"/mods/%D8%B3%DB%8C%D8%A8-%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"فارم های جدید","category":"مود","href":"/mods/%D9%81%D8%A7%D8%B1%D9%85-%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"فناف","category":"مود","href":"/mods/%D9%81%D9%86%D8%A7%D9%81/","description":"بدراک ۱.۲۶.۳۰ به بالا","edition":"سازگار بدراک"},{"title":"قطار های جدید","category":"مود","href":"/mods/%D9%82%D8%B7%D8%A7%D8%B1-%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"لاکی بلاک","category":"مود","href":"/mods/%D9%84%D8%A7%DA%A9%DB%8C-%D8%A8%D9%84%D8%A7%DA%A9/","description":"سازگار با نسخه 1.8.9 به بالا","edition":"سازگار با جاوا"},{"title":"لوازم خانگی","category":"مود","href":"/mods/%D9%84%D9%88%D8%A7%D8%B2%D9%85-%D8%AE%D8%A7%D9%86%DA%AF%DB%8C/","description":"نسخه 1.20 به بالا","edition":"سازگار با بدراک"},{"title":"ماب فارم ها","category":"مود","href":"/mods/%D9%85%D8%A7%D8%A8-%D9%81%D8%A7%D8%B1%D9%85-%D9%87%D8%A7/","description":"نسخه 1.12به بالا","edition":"سازگار بدراک"},{"title":"ماب های جهش یافته","category":"مود","href":"/mods/%D9%85%D8%A7%D8%A8-%D9%87%D8%A7%DB%8C-%D8%AC%D9%87%D8%B4-%DB%8C%D8%A7%D9%81%D8%AA%D9%87/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"ماشین 405","category":"مود","href":"/mods/%D9%85%D8%A7%D8%B4%DB%8C%D9%86-405/","description":"","edition":"سازگار با بدراک"},{"title":"ماشین بی ام و","category":"مود","href":"/mods/%D9%85%D8%A7%D8%B4%DB%8C%D9%86-%D8%A8%DB%8C-%D8%A7%D9%85-%D9%88/","description":"نسخه  1.21.120.20 به بالا","edition":"سازگار با بدراک"},{"title":"ماشین سمند سورن","category":"مود","href":"/mods/%D9%85%D8%A7%D8%B4%DB%8C%D9%86-%D8%B3%D9%85%D9%86%D8%AF-%D8%B3%D9%88%D8%B1%D9%86/","description":"","edition":"سازگار با بدراک"},{"title":"ماشین های دوج","category":"مود","href":"/mods/%D9%85%D8%A7%D8%B4%DB%8C%D9%86-%D9%87%D8%A7%DB%8C-%D8%AF%D9%88%D8%AC/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"ماشین های سوپر کارز","category":"مود","href":"/mods/%D9%85%D8%A7%D8%B4%DB%8C%D9%86-%D9%87%D8%A7%DB%8C-%D8%B3%D9%88%D9%BE%D8%B1-%DA%A9%D8%A7%D8%B1%D8%B2/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"ماشین پژو پارس","category":"مود","href":"/mods/%D9%85%D8%A7%D8%B4%DB%8C%D9%86-%D9%BE%DA%98%D9%88-%D9%BE%D8%A7%D8%B1%D8%B3/","description":"","edition":"سازگار با بدراک"},{"title":"مبلمان ماب ها","category":"مود","href":"/mods/%D9%85%D8%A8%D9%84%D9%85%D8%A7%D9%86-%D9%85%D8%A7%D8%A8-%D9%87%D8%A7/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"مود اسکای بلاک در کهکشان","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%A7%D8%B3%DA%A9%D8%A7%DB%8C-%D8%A8%D9%84%D8%A7%DA%A9-%D8%AF%D8%B1-%DA%A9%D9%87%DA%A9%D8%B4%D8%A7%D9%86/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مود امنیتی","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%A7%D9%85%D9%86%DB%8C%D8%AA%DB%8C/","description":"","edition":"سازگار با بدراک"},{"title":"مود انواع آیرون گولم","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D8%A2%DB%8C%D8%B1%D9%88%D9%86-%DA%AF%D9%88%D9%84%D9%85/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مود انواع سوپر مارکت برای ماینکرافت","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D8%B3%D9%88%D9%BE%D8%B1-%D9%85%D8%A7%D8%B1%DA%A9%D8%AA-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D8%A7%DB%8C%D9%86%DA%A9%D8%B1%D8%A7%D9%81%D8%AA/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مود انواع میم","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D9%85%DB%8C%D9%85/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مود بن تن","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%A8%D9%86-%D8%AA%D9%86/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مود ترسناک و جدید امروزی hors.jar","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%AA%D8%B1%D8%B3%D9%86%D8%A7%DA%A9-%D9%88-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%A7%D9%85%D8%B1%D9%88%D8%B2%DB%8C-hors-jar/","description":"بدراک 1.26.30 بالا","edition":"سازگار بدراک"},{"title":"مود خفن و جذاب پارکور ماری","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%AE%D9%81%D9%86-%D9%88-%D8%AC%D8%B0%D8%A7%D8%A8-%D9%BE%D8%A7%D8%B1%DA%A9%D9%88%D8%B1-%D9%85%D8%A7%D8%B1%DB%8C/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مود ساخت شهر","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%B3%D8%A7%D8%AE%D8%AA-%D8%B4%D9%87%D8%B1/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مود سروایوال دلقک های ترسناک","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%B3%D8%B1%D9%88%D8%A7%DB%8C%D9%88%D8%A7%D9%84-%D8%AF%D9%84%D9%82%DA%A9-%D9%87%D8%A7%DB%8C-%D8%AA%D8%B1%D8%B3%D9%86%D8%A7%DA%A9/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مود سروایوال با آدم فضایی 2","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%B3%D8%B1%D9%88%D8%A7%DB%8C%D9%88%D8%A7%D9%84-%D8%A8%D8%A7-%D8%A2%D8%AF%D9%85-%D9%81%D8%B6%D8%A7%DB%8C%DB%8C-2/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مود سروایوال با آدم فضایی","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%B3%D8%B1%D9%88%D8%A7%DB%8C%D9%88%D8%A7%D9%84-%D8%A8%D8%A7-%D8%A2%D8%AF%D9%85-%D9%81%D8%B6%D8%A7%DB%8C%DB%8C/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مود سونیک","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%B3%D9%88%D9%86%DB%8C%DA%A9/","description":"براک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مود شهر بازی","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D8%B4%D9%87%D8%B1-%D8%A8%D8%A7%D8%B2%DB%8C/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مود فوتبال برای ماینکرافت","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D8%A7%DB%8C%D9%86%DA%A9%D8%B1%D8%A7%D9%81%D8%AA/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مود هکر","category":"مود","href":"/mods/%D9%85%D9%88%D8%AF-%D9%87%DA%A9%D8%B1/","description":"","edition":"سازگار با بدراک"},{"title":"مپ تمرینی بدوراز ( ورژن سبک تر )","category":"مود","href":"/mods/%D9%85%D9%BE-%D8%AA%D9%85%D8%B1%DB%8C%D9%86%DB%8C-%D8%A8%D8%AF%D9%88%D8%B1%D8%A7%D8%B2-%D9%88%D8%B1%DA%98%D9%86-%D8%B3%D8%A8%DA%A9-%D8%AA%D8%B1/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مپ تمرینی بدوراز","category":"مود","href":"/mods/%D9%85%D9%BE-%D8%AA%D9%85%D8%B1%DB%8C%D9%86%DB%8C-%D8%A8%D8%AF%D9%88%D8%B1%D8%A7%D8%B2/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مپ خفن و جذاب وان بلاک در اقیانوس","category":"مود","href":"/mods/%D9%85%D9%BE-%D8%AE%D9%81%D9%86-%D9%88-%D8%AC%D8%B0%D8%A7%D8%A8-%D9%88%D8%A7%D9%86-%D8%A8%D9%84%D8%A7%DA%A9-%D8%AF%D8%B1-%D8%A7%D9%82%DB%8C%D8%A7%D9%86%D9%88%D8%B3/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"مپ وان بلاک","category":"مود","href":"/mods/%D9%85%D9%BE-%D9%88%D8%A7%D9%86-%D8%A8%D9%84%D8%A7%DA%A9/","description":"بدراک 1.20به بالا","edition":"سازگار بدراک"},{"title":"مینی بلاک","category":"مود","href":"/mods/%D9%85%DB%8C%D9%86%DB%8C-%D8%A8%D9%84%D8%A7%DA%A9/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"مینی ماب های بامزه","category":"مود","href":"/mods/%D9%85%DB%8C%D9%86%DB%8C-%D9%85%D8%A7%D8%A8-%D9%87%D8%A7%DB%8C-%D8%A8%D8%A7%D9%85%D8%B2%D9%87/","description":"بدراک1.26 به بالا","edition":"سازگار بدراک"},{"title":"مینی مپ پیشرفته","category":"مود","href":"/mods/%D9%85%DB%8C%D9%86%DB%8C-%D9%85%D9%BE-%D9%BE%DB%8C%D8%B4%D8%B1%D9%81%D8%AA%D9%87/","description":"بدراک ۱.۲۶.۳۰ به بالا","edition":"سازگار بدراک"},{"title":"هاردکور در سرزمین اژدهایان","category":"مود","href":"/mods/%D9%87%D8%A7%D8%B1%D8%AF%DA%A9%D9%88%D8%B1-%D8%AF%D8%B1-%D8%B3%D8%B1%D8%B2%D9%85%DB%8C%D9%86-%D8%A7%DA%98%D8%AF%D9%87%D8%A7%DB%8C%D8%A7%D9%86/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"هواپیما و هلیکوپتر","category":"مود","href":"/mods/%D9%87%D9%88%D8%A7%D9%BE%DB%8C%D9%85%D8%A7-%D9%88-%D9%87%D9%84%DB%8C%DA%A9%D9%88%D9%BE%D8%AA%D8%B1/","description":"نسخه 1.20 به بالا","edition":"سازگار با بدراک"},{"title":"واقعی شدن ضربه زدن","category":"مود","href":"/mods/%D9%88%D8%A7%D9%82%D8%B9%DB%8C-%D8%B4%D8%AF%D9%86-%D8%B6%D8%B1%D8%A8%D9%87-%D8%B2%D8%AF%D9%86/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"وان بلاک در دنیای سنگی","category":"مود","href":"/mods/%D9%88%D8%A7%D9%86-%D8%A8%D9%84%D8%A7%DA%A9-%D8%AF%D8%B1-%D8%AF%D9%86%DB%8C%D8%A7%DB%8C-%D8%B3%D9%86%DA%AF%DB%8C/","description":"۱.۲۶.۵۲ به بالا","edition":"بدراک"},{"title":"وان بلاک هاردکور","category":"مود","href":"/mods/%D9%88%D8%A7%D9%86-%D8%A8%D9%84%D8%A7%DA%A9-%D9%87%D8%A7%D8%B1%D8%AF%DA%A9%D9%88%D8%B1/","description":"بدراک 1.20 به بالا","edition":"سازگار بدراک"},{"title":"وان بلاک چند نفره","category":"مود","href":"/mods/%D9%88%D8%A7%D9%86-%D8%A8%D9%84%D8%A7%DA%A9-%DA%86%D9%86%D8%AF-%D9%86%D9%81%D8%B1%D9%87/","description":"بدراک ۱.۲۶.۳۰ به بالا","edition":"سازگار بدراک"},{"title":"وریتی (ورژن اصلی)","category":"مود","href":"/mods/%D9%88%D8%B1%DB%8C%D8%AA%DB%8C-%D9%88%D8%B1%DA%98%D9%86-%D8%A7%D8%B5%D9%84%DB%8C/","description":"بدراک 1.26.30 به بالا","edition":"سازگار بدراک"},{"title":"وریتی فارسی","category":"مود","href":"/mods/%D9%88%D8%B1%DB%8C%D8%AA%DB%8C-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C/","description":"نسخه 1.12به بالا","edition":"سازگار بدراک"},{"title":"وسایل دخترانه","category":"مود","href":"/mods/%D9%88%D8%B3%D8%A7%DB%8C%D9%84-%D8%AF%D8%AE%D8%AA%D8%B1%D8%A7%D9%86%D9%87/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"وسایل بامبویی","category":"مود","href":"/mods/%D9%88%D8%B3%D8%A7%DB%8C%D9%84-%D8%A8%D8%A7%D9%85%D8%A8%D9%88%DB%8C%DB%8C/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"وسایل های نظامی جدید","category":"مود","href":"/mods/%D9%88%D8%B3%D8%A7%DB%8C%D9%84-%D9%87%D8%A7%DB%8C-%D9%86%D8%B8%D8%A7%D9%85%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF/","description":"نسخه 1.12به بالا","edition":"سازگار بدراک"},{"title":"وسایل پلیس","category":"مود","href":"/mods/%D9%88%D8%B3%D8%A7%DB%8C%D9%84-%D9%BE%D9%84%DB%8C%D8%B3/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"ولیج های بزرگ تر و خیلی جذاب","category":"مود","href":"/mods/%D9%88%D9%84%DB%8C%D8%AC-%D9%87%D8%A7%DB%8C-%D8%A8%D8%B2%D8%B1%DA%AF-%D8%AA%D8%B1-%D9%88-%D8%AE%DB%8C%D9%84%DB%8C-%D8%AC%D8%B0%D8%A7%D8%A8/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"ویلیج های جدید","category":"مود","href":"/mods/%D9%88%DB%8C%D9%84%DB%8C%D8%AC-%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"پختن اور ها در کمپ فایر","category":"مود","href":"/mods/%D9%BE%D8%AE%D8%AA%D9%86-%D8%A7%D9%88%D8%B1-%D9%87%D8%A7-%D8%AF%D8%B1-%DA%A9%D9%85%D9%BE-%D9%81%D8%A7%DB%8C%D8%B1/","description":"","edition":"سازگار با بدراک"},{"title":"پراید اسپورت","category":"مود","href":"/mods/%D9%BE%D8%B1%D8%A7%DB%8C%D8%AF-%D8%A7%D8%B3%D9%BE%D9%88%D8%B1%D8%AA/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"پرندگان جدید و باکیفیت","category":"مود","href":"/mods/%D9%BE%D8%B1%D9%86%D8%AF%DA%AF%D8%A7%D9%86-%D8%AC%D8%AF%DB%8C%D8%AF-%D9%88-%D8%A8%D8%A7%DA%A9%DB%8C%D9%81%DB%8C%D8%AA/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"پهباد های جدید","category":"مود","href":"/mods/%D9%BE%D9%87%D8%A8%D8%A7%D8%AF-%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"پورتال سیفت (sift portal)","category":"مود","href":"/mods/%D9%BE%D9%88%D8%B1%D8%AA%D8%A7%D9%84-%D8%B3%DB%8C%D9%81%D8%AA-sift-portal/","description":"بدراک ۱.۲۶.۵۰ به بالا","edition":"سازگار بدراک"},{"title":"چراغ های جدید","category":"مود","href":"/mods/%DA%86%D8%B1%D8%A7%D8%BA-%D9%87%D8%A7%DB%8C-%D8%AC%D8%AF%DB%8C%D8%AF/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"کلی تی ان تی قدرتمند","category":"مود","href":"/mods/%DA%A9%D9%84%DB%8C-%D8%AA%DB%8C-%D8%A7%D9%86-%D8%AA%DB%8C-%D9%82%D8%AF%D8%B1%D8%AA%D9%85%D9%86%D8%AF/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"کلی در جدید و مخفی","category":"مود","href":"/mods/%DA%A9%D9%84%DB%8C-%D8%AF%D8%B1-%D8%AC%D8%AF%DB%8C%D8%AF-%D9%88-%D9%85%D8%AE%D9%81%DB%8C/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"کوله پشتی","category":"مود","href":"/mods/%DA%A9%D9%88%D9%84%D9%87-%D9%BE%D8%B4%D8%AA%DB%8C/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"گودزیلا","category":"مود","href":"/mods/%DA%AF%D9%88%D8%AF%D8%B2%DB%8C%D9%84%D8%A7/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Toxin 16x","category":"ریسورس پک","href":"/resource-packs/toxin-16x/","description":"","edition":""},{"title":"Wheezy 16x [NORMAL SWORDS]","category":"ریسورس پک","href":"/resource-packs/wheezy-16x-normal-swords/","description":"","edition":""},{"title":"0 II Purple Night II","category":"ریسورس پک","href":"/resource-packs/0-ii-purple-night-ii/","description":"","edition":""},{"title":"4sangre","category":"ریسورس پک","href":"/resource-packs/4sangre/","description":"سازگار با نسخه 1.21 به بالا","edition":""},{"title":"Akatsuki","category":"ریسورس پک","href":"/resource-packs/akatsuki/","description":"سازگار با نسخه 1.21 به بالا","edition":""},{"title":"Batman","category":"ریسورس پک","href":"/resource-packs/batman/","description":"سازگار با نسخه 1.21 به بالا","edition":""},{"title":"Danyplayz","category":"ریسورس پک","href":"/resource-packs/danyplayz/","description":"بدراک 1.21 به بالا","edition":""},{"title":"Fat cat","category":"ریسورس پک","href":"/resource-packs/fat-cat/","description":"سازگار با نسخه 1.21 به بالا","edition":""},{"title":"Jason voorhees","category":"ریسورس پک","href":"/resource-packs/jason-voorhees/","description":"سازگار با نسخه 1.21 به بالا","edition":""},{"title":"Kepler","category":"ریسورس پک","href":"/resource-packs/kepler/","description":"سازگار با نسخه 1.21 به بالا","edition":""},{"title":"Lyrian","category":"ریسورس پک","href":"/resource-packs/lyrian/","description":"بدراک 1.21 به بالا","edition":""},{"title":"POLAR WIND","category":"ریسورس پک","href":"/resource-packs/polar-wind/","description":"","edition":""},{"title":"Polar Wind","category":"ریسورس پک","href":"/resource-packs/polar-wind-2/","description":"","edition":""},{"title":"Ranked Faith","category":"ریسورس پک","href":"/resource-packs/ranked-faith/","description":"","edition":""},{"title":"Rigel","category":"ریسورس پک","href":"/resource-packs/rigel/","description":"سازگار با نسخه 1.21 به بالا","edition":""},{"title":"Ry pack 133","category":"ریسورس پک","href":"/resource-packs/ry-pack-133/","description":"","edition":""},{"title":"Sunflower","category":"ریسورس پک","href":"/resource-packs/sunflower/","description":"سازگار با نسخه 1.21 به بالا","edition":""},{"title":"Tangerine - SamStrix 5K Texture Pack","category":"ریسورس پک","href":"/resource-packs/tangerine---samstrix-5k-texture-pack/","description":"","edition":""},{"title":"Tangerine","category":"ریسورس پک","href":"/resource-packs/tangerine/","description":"سازگار با نسخه 1.21 به بالا","edition":""},{"title":"Tlaloc","category":"ریسورس پک","href":"/resource-packs/tlaloc/","description":"سازگار با نسخه 1.21 به بالا","edition":""},{"title":"Todoroki","category":"ریسورس پک","href":"/resource-packs/todoroki/","description":"سازگار با نسخه 1.21 به بالا","edition":""},{"title":"Venom","category":"ریسورس پک","href":"/resource-packs/venom/","description":"سازگار با نسخه 1.21 به بالا","edition":""},{"title":"Waish","category":"ریسورس پک","href":"/resource-packs/waish/","description":"","edition":""},{"title":"low on fire","category":"ریسورس پک","href":"/resource-packs/low-on-fire/","description":"26.1\r\n کوچک کردن انیمیشن اتش در مواقع سوختن","edition":""},{"title":"mysmce abyss","category":"ریسورس پک","href":"/resource-packs/mysmce-abyss/","description":"ریسورس پک بدوارز و پی وی پی میستی abyss 16x","edition":""},{"title":"mysmce nimbus","category":"ریسورس پک","href":"/resource-packs/mysmce-nimbus/","description":"ریسورس پک جذاب بدوارز و pvp میستی nimbus 64x","edition":""},{"title":"vTxg","category":"ریسورس پک","href":"/resource-packs/vtxg/","description":"ریسورس پک تاریک و دارک برای پی وی پی \r\nبدراک ۱.۲۱ به بالا","edition":""},{"title":"zion 8x V2","category":"ریسورس پک","href":"/resource-packs/zion-8x-v2/","description":"بدراک 1.21 به بالا","edition":""},{"title":"استرلا","category":"ریسورس پک","href":"/resource-packs/%D8%A7%D8%B3%D8%AA%D8%B1%D9%84%D8%A7/","description":"بدراک 1.21 به بالا","edition":""},{"title":"اکشن اند استاف 1.3","category":"ریسورس پک","href":"/resource-packs/%D8%A7%DA%A9%D8%B4%D9%86-%D8%A7%D9%86%D8%AF-%D8%A7%D8%B3%D8%AA%D8%A7%D9%81-1-3/","description":"بدراک 1.21.51 به بالا \r\nمناسب برای smp و رول پلی","edition":""},{"title":"دویر 70k","category":"ریسورس پک","href":"/resource-packs/%D8%AF%D9%88%DB%8C%D8%B1-70k/","description":"ریسور پک بدوارز دویر   1.8.9","edition":""},{"title":"همکاری ویش و دسی 2","category":"ریسورس پک","href":"/resource-packs/%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C-%D9%88%DB%8C%D8%B4-%D9%88-%D8%AF%D8%B3%DB%8C-2/","description":"ریسورس پک کلب ویش و دسی مخصوص بدوارز با نوشته رنگ پشم برای افراد کوررنگ","edition":""},{"title":"Bliss","category":"شیدر","href":"/shaders/bliss/","description":"","edition":"جاوا"},{"title":"Chroma Visuals","category":"شیدر","href":"/shaders/chroma-visuals/","description":"نسخه 1.12به بالا\r\n(بچ شده)","edition":"سازگار با بدراک(پچ)"},{"title":"Dexten-Shader-MCPE-1.19","category":"شیدر","href":"/shaders/dexten-shader-mcpe-1-19/","description":"نسخه 1.12 به بالا\r\n(پچ شده)","edition":"سازگار با بدراک (پچ)"},{"title":"EXPANSIVE_NATURE_V1","category":"شیدر","href":"/shaders/expansive_nature_v1/","description":"1.12به بالا (پچ شده)","edition":"سازگار با بدراک (پچ)"},{"title":"Forge Medieval Fantasy","category":"شیدر","href":"/shaders/forge-medieval-fantasy/","description":"نسخه 1.12به بالا (پچ شده)","edition":"سازگار با بدراک (پچ)"},{"title":"Fused's Falling Leaves mt","category":"شیدر","href":"/shaders/fused-s-falling-leaves-mt/","description":"نسخه 1.12به بالا(پچ شده)","edition":"سازگار با بدراک (پچ)"},{"title":"Kellys_RTX_Base_pack_3.6","category":"شیدر","href":"/shaders/kellys_rtx_base_pack_3-6/","description":"نسخه 1.12به بالا(پچ شده)","edition":"سازگار با بدراک(پچ)"},{"title":"Luminous Dreams v1.0","category":"شیدر","href":"/shaders/luminous-dreams-v1-0/","description":"نسخه 1.12به بالا(پچ شده)","edition":"سازگار با بدراک(پچ)"},{"title":"Lunac shaders - 3D v1.0","category":"شیدر","href":"/shaders/lunac-shaders---3d-v1-0/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"MakeUp","category":"شیدر","href":"/shaders/makeup/","description":"شیدر خیلی خوب ولی نسبتا سنگین","edition":"تست شده با 26.2"},{"title":"Mystica Shaders v2.7.0","category":"شیدر","href":"/shaders/mystica-shaders-v2-7-0/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Nature's_Touch_v2.4.5_Hotfix_2","category":"شیدر","href":"/shaders/nature-s_touch_v2-4-5_hotfix_2/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Newb Aero Enhanced-1.0.0-android","category":"شیدر","href":"/shaders/newb-aero-enhanced-1-0-0-android/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Newb X Ambient","category":"شیدر","href":"/shaders/newb-x-ambient/","description":"نسخه 1.21.50 به بالا","edition":"سازگار با بدراک"},{"title":"Newb X Mashi","category":"شیدر","href":"/shaders/newb-x-mashi/","description":"نسخه 1.21.50 به بالا","edition":"سازگار با بدراک"},{"title":"Newb X Stars","category":"شیدر","href":"/shaders/newb-x-stars/","description":"نسخه 1.21.100 به بالا","edition":"سازگار با بدراک"},{"title":"Newb-Lumina-Shader-26x","category":"شیدر","href":"/shaders/newb-lumina-shader-26x/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Newb-X-Memories-Shader-MCPE-Android-1.21","category":"شیدر","href":"/shaders/newb-x-memories-shader-mcpe-android-1-21/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Newb-X-Singularity-Shader-MCPE-Android-1.21","category":"شیدر","href":"/shaders/newb-x-singularity-shader-mcpe-android-1-21/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Newb-X-Supervanilla-MCPE-1.21","category":"شیدر","href":"/shaders/newb-x-supervanilla-mcpe-1-21/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Newb_Complementary_Update_","category":"شیدر","href":"/shaders/newb_complementary_update_/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Phantom-Visuals-v1.1.4","category":"شیدر","href":"/shaders/phantom-visuals-v1-1-4/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"RTX Shader","category":"شیدر","href":"/shaders/rtx-shader/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Realism VFX Add-On by DLMC","category":"شیدر","href":"/shaders/realism-vfx-add-on-by-dlmc/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Ultra Cute Texture Pack","category":"شیدر","href":"/shaders/ultra-cute-texture-pack/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Vibrant BSL Visuals","category":"شیدر","href":"/shaders/vibrant-bsl-visuals/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Visual Effects Add-On by skupka","category":"شیدر","href":"/shaders/visual-effects-add-on-by-skupka/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"Wild-Expansion-Addon-121x (1)","category":"شیدر","href":"/shaders/wild-expansion-addon-121x-1/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"YSS_RD_1.9.10_Beta1","category":"شیدر","href":"/shaders/yss_rd_1-9-10_beta1/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"lum","category":"شیدر","href":"/shaders/lum/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"newb-x-shadow","category":"شیدر","href":"/shaders/newb-x-shadow/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"v1.1.4.2 BP","category":"شیدر","href":"/shaders/v1-1-4-2-bp/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"اکشن اند استاف 1.11","category":"شیدر","href":"/shaders/%D8%A7%DA%A9%D8%B4%D9%86-%D8%A7%D9%86%D8%AF-%D8%A7%D8%B3%D8%AA%D8%A7%D9%81-1-11/","description":"نسخه 1.26.30 به بالا","edition":"سازگار با بدراک"},{"title":"شیدر باکیفیت","category":"شیدر","href":"/shaders/%D8%B4%DB%8C%D8%AF%D8%B1-%D8%A8%D8%A7%DA%A9%DB%8C%D9%81%DB%8C%D8%AA/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"شیدر برای بهتر کردن کیفیت ماینکرافت","category":"شیدر","href":"/shaders/%D8%B4%DB%8C%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A8%D9%87%D8%AA%D8%B1-%DA%A9%D8%B1%D8%AF%D9%86-%DA%A9%DB%8C%D9%81%DB%8C%D8%AA-%D9%85%D8%A7%DB%8C%D9%86%DA%A9%D8%B1%D8%A7%D9%81%D8%AA/","description":"بدراک1.21به بالا","edition":"سازگار با بدراک"},{"title":"شیدر جدید","category":"شیدر","href":"/shaders/%D8%B4%DB%8C%D8%AF%D8%B1-%D8%AC%D8%AF%DB%8C%D8%AF/","description":"نسخه 1.12به بالا","edition":"سازگار با بدراک"},{"title":"تست و بررسی مود وان بلاک چند نفره","category":"ویدیو","href":"/videos/%D8%AA%D8%B3%D8%AA-%D9%88-%D8%A8%D8%B1%D8%B1%D8%B3%DB%8C-%D9%85%D9%88%D8%AF-%D9%88%D8%A7%D9%86-%D8%A8%D9%84%D8%A7%DA%A9-%DA%86%D9%86%D8%AF-%D9%86%D9%81%D8%B1%D9%87/","description":"تست و بررسی مود وان بلاک چند نفره","edition":""},{"title":"تست و معرفی مود آزمایشگاه ترکیب ماب","category":"ویدیو","href":"/videos/%D8%AA%D8%B3%D8%AA-%D9%88-%D9%85%D8%B9%D8%B1%D9%81%DB%8C-%D9%85%D9%88%D8%AF-%D8%A2%D8%B2%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D8%B1%DA%A9%DB%8C%D8%A8-%D9%85%D8%A7%D8%A8/","description":"تست و معرفی مود آزمایشگاه ترکیب ماب","edition":""},{"title":"تست و معرفی مود مپ خفن و جذاب وان بلاک","category":"ویدیو","href":"/videos/%D8%AA%D8%B3%D8%AA-%D9%88-%D9%85%D8%B9%D8%B1%D9%81%DB%8C-%D9%85%D9%88%D8%AF-%D9%85%D9%BE-%D8%AE%D9%81%D9%86-%D9%88-%D8%AC%D8%B0%D8%A7%D8%A8-%D9%88%D8%A7%D9%86-%D8%A8%D9%84%D8%A7%DA%A9/","description":"تست و معرفی مود وان بلاک","edition":""},{"title":"معرفی و تست مود پارکور 1000 ماموریت","category":"ویدیو","href":"/videos/%D9%85%D8%B9%D8%B1%D9%81%DB%8C-%D9%88-%D8%AA%D8%B3%D8%AA-%D9%85%D9%88%D8%AF-%D9%BE%D8%A7%D8%B1%DA%A9%D9%88%D8%B1-1000-%D9%85%D8%A7%D9%85%D9%88%D8%B1%DB%8C%D8%AA/","description":"تست مود پارکور 1000 ماموریت","edition":""},{"title":"مپ خفن و جذاب وان بلاک در اقیانوس","category":"ویدیو","href":"/videos/%D9%85%D9%BE-%D8%AE%D9%81%D9%86-%D9%88-%D8%AC%D8%B0%D8%A7%D8%A8-%D9%88%D8%A7%D9%86-%D8%A8%D9%84%D8%A7%DA%A9-%D8%AF%D8%B1-%D8%A7%D9%82%DB%8C%D8%A7%D9%86%D9%88%D8%B3/","description":"تست مپ وان بلاک در اقیانوس","edition":""},{"title":"مپ خفن و جذاب پارکور ماری","category":"ویدیو","href":"/videos/%D9%85%D9%BE-%D8%AE%D9%81%D9%86-%D9%88-%D8%AC%D8%B0%D8%A7%D8%A8-%D9%BE%D8%A7%D8%B1%DA%A9%D9%88%D8%B1-%D9%85%D8%A7%D8%B1%DB%8C/","description":"تست و معرفی مود پارکور ماری","edition":""},{"title":"وان بلاک در دنیای سنگی","category":"ویدیو","href":"/videos/%D9%88%D8%A7%D9%86-%D8%A8%D9%84%D8%A7%DA%A9-%D8%AF%D8%B1-%D8%AF%D9%86%DB%8C%D8%A7%DB%8C-%D8%B3%D9%86%DA%AF%DB%8C/","description":"تست و معرفی مود وان بلاک در دنیای سنگی","edition":""}]</script>
+  <!-- catalog:end -->
 
             <section class="pc-poll" id="poll-box" hidden aria-labelledby="poll-title">
                 <div class="pc-poll-card">
@@ -337,7 +423,7 @@
         </div>
 
         <noscript>
-            <style>.tab-section { display: block !important; } .guide-edition-panel[hidden] { display: block !important; }</style>
+            <style>.tab-section { display: block !important; } .guide-main [role=tabpanel][hidden] { display: block !important; }</style>
             <div class="archive-links-noscript" style="text-align:center;padding:16px 24px;line-height:2.4;">
                 آرشیو کامل سایت:
                 <a href="/resource-packs/">دانلود ریسورس پک ماینکرفت</a> ·
@@ -383,7 +469,7 @@
                                 <span class="checklist-progress-text" style="font-size:11px; font-weight:600; display:block; margin-bottom:8px;">۰ از ۳ مرحله انجام شد</span>
                                 <label><input type="checkbox"> از دنیای خود در ماینکرفت بکاپ گرفته‌ام</label>
                                 <label><input type="checkbox"> نسخه دقیق ماینکرفت خود را می‌دانم</label>
-                                <label><input type="checkbox"> لودر مناسب (فبریک یا فورج) را نصب کرده‌ام</label>
+                                <label id="java-check"><input type="checkbox"> لودر مناسب (فبریک یا فورج) را نصب کرده‌ام</label>
                             </div>
                         </div>
 
@@ -434,7 +520,7 @@
                                     <i class="ph ph-caret-down step-chevron" aria-hidden="true"></i>
                                 </summary>
                                 <div class="step-body">
-                                    <p>از تب <a href="#mods" onclick="openTab('mods')">مودهای پک کرفت</a>، مود مورد نظرتان را دانلود کنید. فایل باید با پسوند <code>.jar</code> باشد (آن را اکسترکت نکنید).</p>
+                                    <p>از تب <a href="/mods/">مودهای پک کرفت</a>، مود مورد نظرتان را دانلود کنید. فایل باید با پسوند <code>.jar</code> باشد (آن را اکسترکت نکنید).</p>
                                     <div class="guide-note is-warning">
                                         <i class="ph ph-warning" aria-hidden="true"></i>
                                         <p>نسخه بازی، لودر و مود باید دقیقاً یکسان باشند (مثلاً ۱.۲۰.۱ با ۱.۲۰.۱).</p>
@@ -548,7 +634,7 @@
                                 <strong>همه‌چیز آماده است؟</strong>
                                 <p>بهترین مودها و ریسورس پک‌های تست‌شده را در آرشیو ببین.</p>
                             </div>
-                            <a href="#mods" onclick="openTab('mods')">مشاهده مودها <i class="ph ph-arrow-left" aria-hidden="true"></i></a>
+                            <a href="/mods/">مشاهده مودها <i class="ph ph-arrow-left" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </div>
@@ -575,8 +661,8 @@
 
                 <div class="about-card">
                     <div class="about-icon"><i class="ph-fill ph-check-circle"></i></div>
-                    <h3>امنیت و سلامت فایل‌ها</h3>
-                    <p>تمام فایل‌های منتشر شده پیش از قرارگیری در سایت از نظر بدافزار و سلامت ساختار توسط تیم ما بررسی و تست می‌شوند.</p>
+                    <h3>وضعیت تست فایل‌ها</h3>
+                    <p>روی کارت هر فایل می‌توانی ببینی که تیم پک کرفت آن را تست کرده یا هنوز تست نشده است.</p>
                 </div>
 
                 <div class="about-card">
@@ -634,16 +720,22 @@
         <div class="yn-bnr" id="ynpos-20084"></div>
     </div>
 
-    <!-- فوتر شیشه‌ای مدرن -->
+
     <footer>
         <div class="footer-inner">
             <div class="footer-brand">
-                <img src="logo.png" alt="پک کرفت" loading="lazy">
+                <img src="/assets/brand.webp" alt="پک کرفت" loading="lazy">
                 <div class="footer-brand-text">
                     <strong>پک کرفت | PackCraft</strong>
                     <span aria-hidden="true">دنیای تو، به سبک تو</span>
                 </div>
             </div>
+            <nav class="footer-links-quick" aria-label="پیوندهای مفید">
+                <a href="#guide" data-open-tab="guide">راهنمای نصب</a>
+                <a href="#about" data-open-tab="about">درباره ما</a>
+                <a href="#contact" data-open-tab="contact">تماس با ما</a>
+                <a href="https://packcraft.zapier.app/" target="_blank" rel="noopener">پشتیبانی</a>
+            </nav>
             <div class="footer-rights">
                 تمامی حقوق برای <strong>پک کرفت</strong> محفوظ است — ۱۴۰۵
             </div>
@@ -658,14 +750,6 @@
 
     <!-- اسکریپت‌های کاربردی برنامه -->
     <script>
-        // پاک‌سازی کدهای رنگی ماینکرفت (§) و علائم اضافی از عناوین
-        function cleanItemName(str) {
-            if (!str) return '';
-            var clean = String(str).replace(/§[0-9a-fk-or]/gi, '').trim();
-            clean = clean.replace(/^!\s*/, '');
-            return clean || str;
-        }
-
         function escapeHtml(str) {
             return String(str == null ? '' : str).replace(/[&<>"']/g, function (ch) {
                 return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -721,7 +805,7 @@
                 link.addEventListener('click', function (event) {
                     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                     setMenu(false);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+
                 });
             });
 
@@ -734,7 +818,7 @@
             });
 
             window.addEventListener('resize', function () {
-                if (window.innerWidth > 1150) setMenu(false);
+                if (window.innerWidth > 1040) setMenu(false);
             });
         })();
 
@@ -762,6 +846,8 @@
 
             if (updateHistory && location.hash !== '#' + targetId) {
                 history.pushState(null, '', '#' + targetId);
+                window.scrollTo({top: 0, behavior: 'instant'});
+                document.getElementById('main-content').focus({preventScroll: true});
             }
 
             var heading = target.querySelector('h1, h2');
@@ -1032,7 +1118,6 @@
             } catch (e) { return null; }
         }
 
-        function wireCardGlow() {} // Static surfaces avoid per-card pointer handlers.
 
         // ===== سیستم تماس با ما =====
         (function contactSystem() {
@@ -1071,7 +1156,7 @@
                     `;
                 }).join('');
 
-                listWrapper.querySelectorAll('.card').forEach(wireCardGlow);
+
             }
 
             if (searchInput) {
@@ -1092,143 +1177,10 @@
                     if (searchBox) searchBox.style.display = 'block';
                     renderContactList(contacts);
                 })
-                .catch(function () {});
+                .catch(function () {
+                    comingSoon.querySelector('p').textContent = 'دریافت راه‌های ارتباطی ممکن نشد. صفحه را دوباره بارگذاری کن.';
+                });
         })();
-
-        function normalizeSearch(value) {
-            return String(value || '').normalize('NFKC').toLowerCase()
-                .replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u200d]/g, ' ')
-                .replace(/\s+/g, ' ').trim();
-        }
-
-        // ===== جستجوی سریع هیرو (Command Palette) =====
-        (function heroQuickSearch() {
-            var input = document.getElementById('hero-search');
-            var panel = document.getElementById('hero-search-results');
-            if (!input || !panel) return;
-
-            var CATS = [
-                { key: 'packs',   label: 'ریسورس پک', tab: 'resource', icon: 'ph-package' },
-                { key: 'mods',    label: 'مود',       tab: 'mods',     icon: 'ph-puzzle-piece' },
-                { key: 'shaders', label: 'شیدر',      tab: 'shaders',  icon: 'ph-sparkle' },
-                { key: 'films',   label: 'ویدیو',     tab: 'videos',   icon: 'ph-video-camera' }
-            ];
-
-            var dataCache = null;
-            var debounceTimer = null;
-
-            function ensureData() {
-                if (dataCache) return Promise.resolve(dataCache);
-                return getSiteData().then(function (d) { dataCache = d; return d; });
-            }
-
-            function closePanel() {
-                panel.classList.remove('open');
-                input.setAttribute('aria-expanded', 'false');
-                panel.innerHTML = '';
-            }
-
-            input.addEventListener('input', function () {
-                clearTimeout(debounceTimer);
-                var q = input.value.trim();
-                if (!q) { closePanel(); return; }
-
-                var requestedQuery = q;
-                debounceTimer = setTimeout(function () {
-                    var query = normalizeSearch(q);
-                    ensureData()
-                        .then(function (data) {
-                            if (input.value.trim() !== requestedQuery) return;
-                            var groups = CATS.map(function (cat) {
-                                var items = (Array.isArray(data[cat.key]) ? data[cat.key] : [])
-                                    .filter(function (it) {
-                                        return it && it.name && normalizeSearch(it.name + ' ' + (it.description || '')).indexOf(query) !== -1;
-                                    })
-                                    .slice(0, 4);
-                                return { label: cat.label, tab: cat.tab, icon: cat.icon, items: items };
-                            }).filter(function (g) { return g.items.length > 0; });
-
-                            if (!groups.length) {
-                                panel.innerHTML = '<div class="qs-empty">نتیجه‌ای با این عبارت پیدا نشد</div>';
-                                panel.classList.add('open'); input.setAttribute('aria-expanded', 'true');
-                                return;
-                            }
-
-                            panel.innerHTML = groups.map(function (g) {
-                                var catArchiveUrl = '/' + (g.tab === 'resource' ? 'resource-packs' : g.tab) + '/';
-                                return `
-                                    <div class="qs-group">
-                                        <div class="qs-group-label">
-                                            <a href="${catArchiveUrl}" style="display:flex;align-items:center;gap:6px;color:inherit;width:100%;">
-                                                <i class="ph-fill ${g.icon}"></i> ${g.label} <small style="margin-right:auto;font-size:11px;opacity:0.75;">(مشاهده همه)</small>
-                                            </a>
-                                        </div>
-                                        ${g.items.map(function (it) {
-                                            var targetUrl = normalizeLink(it.url) || catArchiveUrl;
-                                            return `
-                                                <a href="${escapeHtml(targetUrl)}" class="qs-item">
-                                                    <i class="ph-fill ${g.icon}" aria-hidden="true"></i>
-                                                    <span class="qs-name">${escapeHtml(cleanItemName(it.name))}</span>
-                                                    <i class="ph-bold ph-arrow-left qs-arrow" aria-hidden="true"></i>
-                                                </a>
-                                            `;
-                                        }).join('')}
-                                    </div>
-                                `;
-                            }).join('');
-                            panel.classList.add('open'); input.setAttribute('aria-expanded', 'true');
-                        })
-                        .catch(function () {
-                            panel.innerHTML = '<div class="qs-empty">خطا در جستجو؛ دوباره تلاش کن.</div>';
-                            panel.classList.add('open'); input.setAttribute('aria-expanded', 'true');
-                        });
-                }, 180);
-            });
-
-            input.addEventListener('keydown', function (e) {
-                if (e.key === 'ArrowDown') {
-                    var next = panel.querySelector('.qs-item');
-                    if (next) { e.preventDefault(); next.focus(); }
-                }
-                if (e.key === 'Enter') {
-                    var first = panel.querySelector('.qs-item');
-                    if (first) first.click();
-                }
-            });
-
-            document.addEventListener('click', function (e) {
-                if (panel.classList.contains('open') && !panel.contains(e.target) && e.target !== input) {
-                    closePanel();
-                }
-            });
-
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') closePanel();
-            });
-        })();
-
-        // ===== شمارنده آمار زنده در هیرو با انیمیشن روان =====
-        (function heroStats() {
-            var wrap = document.getElementById('hero-stats');
-            if (!wrap) return;
-
-            function animateCount(el, target) {
-                if (!el) return;
-                el.textContent = target.toLocaleString('fa-IR');
-            }
-
-            getSiteData()
-                .then(function (data) {
-                    animateCount(document.getElementById('stat-packs'), Array.isArray(data.packs) ? data.packs.length : 0);
-                    animateCount(document.getElementById('stat-mods'), Array.isArray(data.mods) ? data.mods.length : 0);
-                    animateCount(document.getElementById('stat-shaders'), Array.isArray(data.shaders) ? data.shaders.length : 0);
-                    animateCount(document.getElementById('stat-films'), Array.isArray(data.films) ? data.films.length : 0);
-                    wrap.classList.add('is-ready');
-                })
-                .catch(function () {});
-        })();
-
-        document.querySelectorAll('.card').forEach(wireCardGlow);
 
         // ===== سوئیچ جاوا / بدراک در راهنما و کلیدهای میانبر =====
         (function guideAndShortcuts() {
@@ -1241,6 +1193,8 @@
                     var panel = document.getElementById(item.getAttribute('aria-controls'));
                     if (panel) panel.hidden = !selected;
                 });
+                document.getElementById('java-check').hidden = button.dataset.edition !== 'java';
+                updateChecklist();
                 if (focus) button.focus();
             }
 
@@ -1266,9 +1220,11 @@
 
             function updateChecklist() {
                 if (!checkItems.length) return;
-                var total = checkItems.length;
+                var total = 0;
                 var checked = 0;
                 checkItems.forEach(function (item) {
+                    if (item.closest('[hidden]')) return;
+                    total++;
                     if (item.checked) checked++;
                     var label = item.closest('label');
                     if (label) label.style.color = item.checked ? 'var(--emerald)' : '';
@@ -1276,7 +1232,7 @@
                 var percent = Math.round((checked / total) * 100);
                 if (progressFill) progressFill.style.width = percent + '%';
                 if (progressText) {
-                    progressText.textContent = checked === total ? 'آماده برای بازی! 🚀' : `${checked} از ${total} مرحله انجام شد`;
+                    progressText.textContent = checked === total ? 'آماده برای بازی!' : `${checked.toLocaleString('fa-IR')} از ${total.toLocaleString('fa-IR')} مرحله انجام شد`;
                     progressText.style.color = checked === total ? 'var(--emerald)' : 'var(--text-dim)';
                 }
             }
@@ -1285,17 +1241,6 @@
                 item.addEventListener('change', updateChecklist);
             });
             updateChecklist();
-
-            // کلید میانبر اسلش (/) برای جستجوی سریع
-            document.addEventListener('keydown', function (event) {
-                if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
-                if (event.target.matches('input, textarea, [contenteditable=true]')) return;
-                var home = document.getElementById('home');
-                if (!home || !home.classList.contains('active-tab')) return;
-                event.preventDefault();
-                var search = document.getElementById('hero-search');
-                if (search) search.focus();
-            });
 
             // کپی کردن مسیرها
             document.querySelectorAll('[data-copy]').forEach(function (button) {
@@ -1317,43 +1262,7 @@
     </script>
 
     <!-- دکمه پشتیبانی شناور -->
-    <style id="support-widget-css">
-        .sw-fab {
-            position: fixed;
-            z-index: 9000;
-            left: 24px;
-            bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            min-height: 48px;
-            padding: 0 20px;
-            border-radius: var(--radius-full);
-            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-            color: #031424;
-            font-size: 13px;
-            font-weight: 750;
-            line-height: 1;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-            transition: all var(--duration-fast) var(--ease-spring);
-        }
-        .sw-fab:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 35px rgba(56, 189, 248, 0.5);
-            color: #031424;
-        }
-        .sw-fab svg { width: 20px; height: 20px; flex-shrink: 0; }
-        @media (max-width: 600px) {
-            .sw-fab { left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); padding: 0 16px; min-height: 44px; }
-        }
-    </style>
-
-    <a class="sw-fab" id="sw-fab" href="https://packcraft.zapier.app/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h2.5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2Z"/><path d="M20 14h-2.5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1H18a2 2 0 0 0 2-2Z"/><path d="M18 19c0 1.5-1.5 2-4 2"/></svg>
-        <span>پشتیبانی</span>
-    </a>
-
     <script type="module" src="/poll.js"></script>
-    <script src="/site-client.js" defer></script>
+    <script src="/site-client.js?v=valley1" defer></script>
 </body>
 </html>

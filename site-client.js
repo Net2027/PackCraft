@@ -1,22 +1,287 @@
-/* Shared small enhancements; all catalog content works without JavaScript. */
+// Shared, progressively enhanced controls for the public site.
 (() => {
     'use strict';
-    function imageFallback(image) {
-        const frame = image.closest('.card-thumb-wrap, .detail-image-container, .detail-hero');
-        if (!frame) return;
-        image.hidden = true;
-        frame.classList.add('image-unavailable');
-        if (!frame.querySelector('.image-fallback-icon')) {
-            const fallback = document.createElement('span');
-            fallback.className = 'image-fallback-icon ph ph-puzzle-piece';
-            fallback.setAttribute('aria-hidden', 'true');
-            frame.appendChild(fallback);
-        }
+
+    const one = selector => document.querySelector(selector);
+    const all = selector => Array.from(document.querySelectorAll(selector));
+    const normalize = text => text.normalize('NFKC').toLowerCase()
+        .replace(/ي/g, 'ی').replace(/ك/g, 'ک')
+        .replace(/[۰-۹]/g, n => '۰۱۲۳۴۵۶۷۸۹'.indexOf(n))
+        .replace(/[\s\u200c\u200d_-]+/g, ' ').trim();
+
+    function fallback(image) {
+        if (image.matches('.cover img, .card-graphic img')) image.hidden = true;
     }
     document.addEventListener('error', event => {
-        if (event.target instanceof HTMLImageElement) imageFallback(event.target);
+        if (event.target instanceof HTMLImageElement) fallback(event.target);
     }, true);
-    document.querySelectorAll('.card-thumb, .detail-image, .detail-hero img').forEach(image => {
-        if (image.complete && !image.naturalWidth) imageFallback(image);
+    // Keep square icons intact, and fill the frame with wide screenshots.
+    all('.cover img, .card-graphic img').forEach(image => {
+        function fit() {
+            if (!image.naturalWidth) fallback(image);
+            else if (image.naturalWidth / image.naturalHeight < 1.25) image.classList.add('square');
+        }
+        if (image.complete) fit();
+        else image.addEventListener('load', fit, {once: true});
     });
+
+    function setupSearch(input) {
+        const entries = JSON.parse(one('#catalog-index').textContent).map(item => ({
+            ...item,
+            name: normalize(item.title),
+            text: normalize([item.title, item.description, item.category, item.edition].join(' ')),
+        }));
+        const panel = one('#hero-search-results');
+        let selected = -1;
+
+        function close() {
+            panel.hidden = true;
+            input.setAttribute('aria-expanded', 'false');
+            input.removeAttribute('aria-activedescendant');
+            selected = -1;
+        }
+
+        function render() {
+            const q = normalize(input.value);
+            close();
+            if (!q) return;
+            // Prefer titles to incidental mentions in descriptions.
+            const matches = entries.filter(item => item.text.includes(q))
+                .sort((a, b) => Number(b.name.includes(q)) - Number(a.name.includes(q)));
+            panel.replaceChildren();
+            for (const item of matches.slice(0, 20)) {
+                const row = document.createElement('a');
+                row.id = 'result-' + panel.childElementCount;
+                row.href = item.href;
+                row.setAttribute('role', 'option');
+                row.setAttribute('aria-selected', 'false');
+                row.tabIndex = -1;
+                const name = document.createElement('bdi');
+                const category = document.createElement('small');
+                name.textContent = item.title;
+                category.textContent = item.category;
+                row.append(name, category);
+                panel.append(row);
+            }
+            if (!matches.length) {
+                const empty = document.createElement('p');
+                empty.textContent = 'چیزی پیدا نشد. یک نام کوتاه‌تر امتحان کن.';
+                panel.append(empty);
+            }
+            panel.hidden = false;
+            panel.scrollTop = 0;
+            input.setAttribute('aria-expanded', 'true');
+        }
+
+        function submit() {
+            if (panel.hidden) render();
+            const option = panel.querySelectorAll('a')[Math.max(0, selected)];
+            if (option && !panel.hidden) option.click();
+            else input.focus();
+        }
+
+        input.addEventListener('input', render);
+        input.addEventListener('focus', render);
+        input.addEventListener('click', () => { if (panel.hidden) render(); });
+        input.addEventListener('keydown', event => {
+            if (event.isComposing) return;
+            if (event.key === 'Enter') { event.preventDefault(); submit(); }
+            if (event.key === 'Escape' && !panel.hidden) { event.preventDefault(); close(); }
+            if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+            event.preventDefault();
+            if (panel.hidden) render();
+            const options = panel.querySelectorAll('a');
+            if (!options.length || panel.hidden) return;
+            const delta = event.key === 'ArrowDown' ? 1 : -1;
+            options[selected]?.setAttribute('aria-selected', 'false');
+            selected = selected < 0 && delta < 0 ? options.length - 1 : (selected + delta + options.length) % options.length;
+            options[selected].setAttribute('aria-selected', 'true');
+            input.setAttribute('aria-activedescendant', options[selected].id);
+            options[selected].scrollIntoView({block: 'nearest', behavior: 'instant'});
+        });
+        one('.search-go').addEventListener('click', submit);
+        all('.quick button').forEach(button => button.addEventListener('click', () => {
+            input.value = button.textContent;
+            input.focus();
+            render();
+        }));
+        function dismiss(event) {
+            if (!event.target.closest('.hero-search, .quick')) close();
+        }
+        document.addEventListener('click', dismiss);
+        document.addEventListener('focusin', dismiss);
+    }
+
+    function setupArchive(form) {
+        const grid = one('.packs-grid');
+        const fields = form.elements;
+        const tiles = Array.from(grid.children).map(node => ({
+            node, title: node.querySelector('h3').textContent,
+            text: normalize([...node.querySelectorAll('h3, .pack-item-desc, .mod-compat-badge')].map(el => el.textContent).join(' ')),
+        }));
+        const sorted = [...tiles].sort((a,b) => a.title.localeCompare(b.title, 'fa', {numeric: true}));
+        let order;
+        function refresh() {
+            if (order !== fields.order.value) {
+                order = fields.order.value;
+                if (tiles.length) grid.replaceChildren(...(order ? sorted : tiles).map(item => item.node));
+            }
+            const q = normalize(fields.q.value);
+            const edition = fields.edition?.value;
+            let count = 0;
+            for (const {node, text} of tiles) {
+                const data = node.dataset;
+                node.hidden = Boolean(!text.includes(q)
+                    || (edition && !data.editions.split(' ').includes(edition))
+                    || (fields.tested?.checked && data.tested !== 'true')
+                    || (fields.featured?.checked && data.featured !== 'true'));
+                if (!node.hidden) count++;
+            }
+            form.querySelector('output').textContent = count.toLocaleString('fa-IR') + ' نتیجه';
+            one('.no-results-panel').hidden = count > 0;
+        }
+        form.addEventListener('input', refresh);
+        form.addEventListener('submit', event => event.preventDefault());
+        one('.clear-filters').addEventListener('click', () => {
+            form.reset();
+            refresh();
+            fields.q.focus();
+        });
+        window.addEventListener('pageshow', refresh);
+        form.hidden = false;
+        refresh();
+    }
+
+    function setupRail(rail) {
+        const buttons = all('[data-step]');
+        function update() {
+            const end = rail.scrollWidth - rail.clientWidth;
+            for (const button of buttons) {
+                button.hidden = end <= 1;
+                button.disabled = button.dataset.step === '1' ? rail.scrollLeft >= -1 : -rail.scrollLeft >= end - 1;
+            }
+        }
+        buttons.forEach(button => button.addEventListener('click', () => {
+            const step = rail.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).gap);
+            rail.scrollBy({
+                left: step * Number(button.dataset.step),
+                behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+            });
+        }));
+        rail.addEventListener('scroll', update, {passive: true});
+        new ResizeObserver(update).observe(rail);
+        update();
+    }
+
+    function setupSaved(open) {
+        const key = 'packcraft.saved.v1';
+        const dialog = document.createElement('dialog');
+        dialog.className = 'saved-dialog';
+        dialog.setAttribute('aria-labelledby', 'saved-title');
+        dialog.innerHTML = `
+            <div class="saved-head"><h2 id="saved-title">ذخیره‌شده‌ها</h2>
+              <button type="button" aria-label="بستن" autofocus><i class="ph ph-x"></i></button>
+            </div>
+            <div class="saved-list"></div>
+            <small>این فهرست فقط در همین مرورگر ذخیره می‌شود.</small>`;
+        document.body.append(dialog);
+        const list = dialog.querySelector('.saved-list');
+        const hint = dialog.querySelector('small');
+        const close = dialog.querySelector('button');
+        const buttons = all('.save').map(button => {
+            const tile = button.closest('.tile');
+            const path = tile ? tile.querySelector('a').pathname : location.pathname.replace(/index\.html$/, '');
+            const title = (tile?.querySelector('h3') || one('h1')).textContent;
+            return {button, path, title};
+        });
+        function read() {
+            try {
+                const entries = JSON.parse(localStorage.getItem(key) || '[]');
+                return new Map(entries.filter(([path, title]) => typeof title === 'string' &&
+                    /^\/(mods|videos|shaders|resource-packs)\/[^/]+\/$/.test(path)));
+            } catch { return new Map(); }
+        }
+        let saved = read();
+        function render() {
+            for (const {button, path, title} of buttons) {
+                const label = saved.has(path) ? 'حذف از ذخیره‌شده‌ها' : 'ذخیره';
+                button.title = label;
+                button.setAttribute('aria-label', label + ' ' + title);
+                button.setAttribute('aria-pressed', String(saved.has(path)));
+            }
+            list.replaceChildren();
+            if (!saved.size) {
+                const message = document.createElement('p');
+                message.textContent = 'هنوز چیزی ذخیره نکردی. برای افزودن، نشانک روی کارت را بزن.';
+                list.append(message);
+            }
+            for (const [path, title] of [...saved].reverse()) {
+                const row = document.createElement('div');
+                row.className = 'saved-row';
+                const link = document.createElement('a');
+                link.href = path;
+                link.textContent = title;
+                const remove = document.createElement('button');
+                remove.setAttribute('aria-label', 'حذف ' + title);
+                remove.innerHTML = '<i class="ph ph-x"></i>';
+                remove.addEventListener('click', () => {
+                    toggle(path, title);
+                    (list.querySelector('button') || close).focus();
+                });
+                row.append(link, remove);
+                list.append(row);
+            }
+        }
+        function toggle(path, title) {
+            if (saved.has(path)) saved.delete(path);
+            else saved.set(path, title);
+            try { localStorage.setItem(key, JSON.stringify([...saved])); }
+            catch { hint.textContent = 'ذخیره‌سازی مرورگر در دسترس نیست. تغییرات فقط تا بستن صفحه می‌ماند.'; }
+            render();
+        }
+        for (const {button, path, title} of buttons) {
+            button.hidden = false;
+            button.addEventListener('click', () => toggle(path, title));
+        }
+        close.addEventListener('click', () => dialog.close());
+        open.addEventListener('click', () => dialog.showModal());
+        dialog.addEventListener('click', event => {
+            if (event.target !== dialog) return;
+            const box = dialog.getBoundingClientRect();
+            if (event.clientX < box.left || event.clientX > box.right ||
+                event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+        });
+        open.hidden = false;
+        function sync() { saved = read(); render(); }
+        window.addEventListener('storage', event => { if (!event.key || event.key === key) sync(); });
+        window.addEventListener('pageshow', event => { if (event.persisted) sync(); });
+        render();
+    }
+
+    const search = one('#hero-search');
+    const form = one('.catalog-toolbar');
+    if (search) setupSearch(search);
+    if (form) setupArchive(form);
+    if (one('.rail')) setupRail(one('.rail'));
+    if (one('.saved-open')) setupSaved(one('.saved-open'));
+    document.addEventListener('keydown', event => {
+        if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || one('dialog[open]')) return;
+        if (event.target.closest('input, select, textarea, [contenteditable]')) return;
+        const target = one('.active-tab input[type=search], .active-tab #contact-search, .catalog-toolbar input[type=search]');
+        if (target) { event.preventDefault(); target.focus(); }
+    });
+    const share = one('[data-share]');
+    if (share && navigator.clipboard) {
+        share.hidden = false;
+        const label = share.lastChild;
+        let timer;
+        share.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(location.origin + location.pathname);
+                label.textContent = ' لینک کپی شد';
+            } catch { label.textContent = ' کپی انجام نشد'; }
+            clearTimeout(timer);
+            timer = setTimeout(() => { label.textContent = ' کپی لینک'; }, 2500);
+        });
+    }
 })();

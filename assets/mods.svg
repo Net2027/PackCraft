@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+ <defs>
+  <linearGradient id="b" x2=".2" y2="1"><stop stop-color="#93ffff"/><stop offset=".55" stop-color="#14ddd9"/><stop offset="1" stop-color="#0164ac"/></linearGradient>
+  <linearGradient id="s" x2="0" y2="1"><stop stop-color="#22e6f7"/><stop offset="1" stop-color="#002873"/></linearGradient>
+  <g id="gem">
+   <path fill="url(#b)" d="M-16-45 0-38V0L-16-7Z"/>
+   <path fill="url(#s)" d="M16-45 0-38V0L16-7Z"/>
+   <path fill="#75faff" d="M-16-45 0-65V-38Z"/>
+   <path fill="#09afdf" d="M16-45 0-65V-38Z"/>
+   <path fill="#e1ffff" d="M0-65-16-45-12-43Z"/>
+   <path fill="#fff" opacity=".7" d="M-16-45 0-39 16-45 1-37 0-17-1-37Z"/>
+   <path fill="#b9fffd" opacity=".55" d="M-13-40l4 2v19l-4-2zM-7-19l4 2v5l-4-2z"/>
+  </g>
+ </defs>
+ <path fill="#12316b" d="M9 69l39-15 41 16v6L48 94 9 76z"/>
+ <path fill="#197893" d="M9 69l39-15 41 16-41 17z"/>
+ <use href="#gem" transform="translate(48 75) rotate(-32) scale(.76)"/>
+ <use href="#gem" transform="translate(50 75) rotate(11) scale(1.07)"/>
+ <use href="#gem" transform="translate(65 80) rotate(29) scale(.64)"/>
+ <use href="#gem" transform="translate(41 87) rotate(-12) scale(.57)"/>
+ <path fill="#c3ffff" d="M14 17h4v5h5v4h-5v5h-4v-5H9v-4h5zM83 12h5v5h-5zM88 27h3v3h-3z"/>
+</svg>

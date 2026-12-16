@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+ <defs>
+  <linearGradient id="top" x2=".7" y2="1"><stop stop-color="#d5ff94"/><stop offset="1" stop-color="#5bc534"/></linearGradient>
+  <g id="soil">
+   <path fill="#8c5234" d="M0 0h40v42H0z"/>
+   <path fill="#bf8050" d="M0 14h10v7H0zm25 4h7v8h-7zM6 30h8v7H6zm28 2h6v5h-6z"/>
+   <path fill="#643924" d="M11 17h6v8h-6zm6 11h7v8h-7zm10 9h6v5h-6zM0 28h6v5H0z"/>
+   <path fill="#467734" d="M0 0h40v18h-9v-4h-6v4h-7v4h-6V11H6v5H0z"/>
+   <path fill="#64bf2a" d="M0 0h40v11h-5v4h-6V8h-5v6h-7v3h-4V9H7v4H0z"/>
+   <path fill="#a6e54e" d="M0 0h11v5H0zm15 4h7v5h-7zm16-4h5v6h-5z"/>
+  </g>
+ </defs>
+ <use href="#soil" transform="matrix(1 .46 0 1 10 32)"/>
+ <use href="#soil" transform="matrix(-1 .46 0 1 90 32)"/>
+ <path fill="#15212d" opacity=".35" d="M50 50 90 32v42L50 93z"/>
+ <g transform="matrix(1 .46 -1 .46 50 13.6)">
+  <path fill="url(#top)" d="M0 0h40v40H0z"/>
+  <path fill="#58af31" d="M4 12h7v7H4zm21 2h6v6h-6zm-8 15h8v7h-8zM31 3h7v5h-7z"/>
+  <path fill="#cbff83" d="M10 6h7v6h-7zm-6 20h8v7H4zm28-2h6v7h-6zM17 19h7v7h-7z"/>
+ </g>
+ <path fill="#bcff88" d="M12 13h6v6h-6zM78 6h5v5h-5zM90 18h3v3h-3z"/>
+</svg>
