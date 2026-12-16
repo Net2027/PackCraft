@@ -19,11 +19,11 @@
     <meta name="twitter:title" content="دانلود شیدر EXPANSIVE_NATURE_V1 ماینکرفت | پک کرفت">
     <meta name="twitter:description" content="1.12به بالا (پچ شده) — دانلود مستقیم شیدر EXPANSIVE_NATURE_V1 با توضیح فارسی و وضعیت تست از پک کرفت.">
     <meta name="twitter:image" content="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/EXPANSIVE_NATURE_V1/photo_2026-08-16_21-17-43.jpg">
-    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="icon" type="image/webp" href="/assets/brand.webp">
     <link rel="preload" href="/fonts/vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/style.css?v=valley1">
     <script type="application/ld+json">
-    {
+    [{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
@@ -46,8 +46,7 @@
       "item": "https://packcraft.ir/shaders/expansive_nature_v1/"
     }
   ]
-}
-    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"EXPANSIVE_NATURE_V1","description":"1.12به بالا (پچ شده) — دانلود مستقیم شیدر EXPANSIVE_NATURE_V1 با توضیح فارسی و وضعیت تست از پک کرفت.","url":"https://packcraft.ir/shaders/expansive_nature_v1/","image":"https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/EXPANSIVE_NATURE_V1/photo_2026-08-16_21-17-43.jpg","applicationCategory":"GameApplication","operatingSystem":"Minecraft Java, Minecraft Bedrock"}
+},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EXPANSIVE_NATURE_V1","description":"1.12به بالا (پچ شده) — دانلود مستقیم شیدر EXPANSIVE_NATURE_V1 با توضیح فارسی و وضعیت تست از پک کرفت.","url":"https://packcraft.ir/shaders/expansive_nature_v1/","image":"https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/EXPANSIVE_NATURE_V1/photo_2026-08-16_21-17-43.jpg","applicationCategory":"GameApplication","operatingSystem":"Minecraft Java, Minecraft Bedrock"}]
     </script>
     <script>(function(){try{var s=localStorage.getItem('packcraft_theme');document.documentElement.setAttribute('data-theme',s==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
         <!-- تبلیغات -->
@@ -76,40 +75,21 @@
 <body>
     <a href="#main-content" class="skip-link">رفتن به محتوای اصلی</a>
 
-    <div class="fixed-bg" aria-hidden="true">
-        <span class="cinema-atmosphere"></span>
-        <span class="cinema-architecture"></span>
-        <span class="cinema-floor"></span>
-        <span class="cinema-vignette"></span>
-    </div>
-    <div class="bg-scanlines"></div>
-    <div class="bg-pixel">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-
-    <div class="header-shell animate-up delay-1" id="header-shell">
+    <div class="header-shell" id="header-shell">
     <header id="site-header">
             <a href="/" class="logo-section" aria-label="پک کرفت — صفحه اصلی">
                 <span class="logo-badge">
-                    <img src="/logo.png" alt="پک کرفت">
-                    <span class="logo-badge-corners" aria-hidden="true"></span>
+                    <img src="/assets/brand.webp" alt="پک کرفت">
                 </span>
                 <span class="brand-text">
-                    <span class="brand-name">PackCraft</span>
-                    <span class="brand-tagline">مرجع تخصصی ماینکرفت</span>
-                    <span class="brand-sys" aria-hidden="true">ARCTIC PROTOCOL // v2</span>
+                    <span class="brand-name">Pack<b>Craft</b></span>
                 </span>
             </a>
             <div class="nav-wrapper" id="nav-wrapper">
                 <nav aria-label="ناوبری اصلی">
                     <ul>
-                        <li><a href="/" class="nav-link"><i class="ph ph-house" aria-hidden="true"></i><span>صفحه اصلی</span></a></li>
-                        <li><a href="/resource-packs/" class="nav-link"><i class="ph ph-package" aria-hidden="true"></i><span>ریسورس پک‌ها</span></a></li>
+                        <li><a href="/" class="nav-link"><i class="ph ph-house" aria-hidden="true"></i><span>خانه</span></a></li>
+                        <li><a href="/resource-packs/" class="nav-link"><i class="ph ph-package" aria-hidden="true"></i><span>ریسورس‌پک‌ها</span></a></li>
                         <li><a href="/mods/" class="nav-link"><i class="ph ph-puzzle-piece" aria-hidden="true"></i><span>مودها</span></a></li>
                         <li><a href="/shaders/" class="nav-link active" aria-current="page"><i class="ph ph-sparkle" aria-hidden="true"></i><span>شیدرها</span></a></li>
                         <li><a href="/videos/" class="nav-link"><i class="ph ph-video-camera" aria-hidden="true"></i><span>ویدیوها</span></a></li>
@@ -120,9 +100,12 @@
                 </nav>
             </div>
             <div class="header-actions">
+                <button type="button" class="saved-open" aria-label="ذخیره‌شده‌ها" title="ذخیره‌شده‌ها" aria-haspopup="dialog" hidden>
+                    <span class="bookmark" aria-hidden="true"></span><span>ذخیره‌شده‌ها</span>
+                </button>
                 <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تغییر حالت روشن و تاریک" title="حالت روشن / تاریک">
-                    <i class="ph-fill ph-moon theme-icon-dark"></i>
-                    <i class="ph-fill ph-sun theme-icon-light"></i>
+                    <i class="ph-fill ph-sun theme-icon-dark"></i>
+                    <i class="ph-fill ph-moon theme-icon-light"></i>
                 </button>
                 <button id="nav-toggle" class="nav-toggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="nav-wrapper">
                     <i class="ph-bold ph-list"></i>
@@ -138,80 +121,130 @@
         <span class="crumb-sep" aria-hidden="true">‹</span>
         <span class="crumb-here" aria-current="page">EXPANSIVE_NATURE_V1</span>
     </div>
-        <div class="catalog-heading"><div class="page-eyebrow">SHADERS</div><h1>دانلود شیدر EXPANSIVE_NATURE_V1 ماینکرفت</h1></div>
-        <div class="detail-card">
-            <div class="detail-hero">
-                <img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/EXPANSIVE_NATURE_V1/photo_2026-08-16_21-17-43.jpg" alt="EXPANSIVE_NATURE_V1" class="pack-detail-icon-img" loading="lazy" width="72" height="72">
-                <div class="detail-titles">
-                    <span class="detail-code">جزئیات شیدر</span>
-                    <h2>EXPANSIVE_NATURE_V1</h2>
-                </div>
+        <article class="detail-card" data-category="shaders">
+            <div class="cover" data-category="shaders"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/EXPANSIVE_NATURE_V1/photo_2026-08-16_21-17-43.jpg" alt="" fetchpriority="high" decoding="async"></div>
+            <div class="detail-body">
+              <div class="detail-tools">
+                <a href="/shaders/" class="page-eyebrow">شیدرها</a>
+                <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+              </div>
+              <h1>دانلود شیدر EXPANSIVE_NATURE_V1 ماینکرفت</h1>
+              <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک (پچ)</span></div>
+              <p class="pack-item-desc" dir="auto">1.12به بالا (پچ شده)</p>
+              <a href="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/EXPANSIVE_NATURE_V1/File/EXPANSIVE_NATURE_V1%20(1).mcaddon" target="_blank" rel="noopener" class="mod-download-btn available" data-dl="shaders" data-name="EXPANSIVE_NATURE_V1"><i class="ph-fill ph-download-simple"></i> دانلود مستقیم</a>
+              <div class="detail-links">
+                <a href="/#guide"><i class="ph ph-book-open-text"></i> راهنمای نصب</a>
+                <button type="button" data-share hidden><i class="ph ph-copy"></i> کپی لینک</button>
+              </div>
             </div>
-            <div class="detail-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span>  <span class="mod-compat-badge">سازگار با بدراک (پچ)</span></div>
-            <p class="pack-item-desc" style="padding:8px 4px;line-height:2;">1.12به بالا (پچ شده)</p>
-            <a href="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/EXPANSIVE_NATURE_V1/File/EXPANSIVE_NATURE_V1%20(1).mcaddon" target="_blank" rel="noopener" class="mod-download-btn available" data-dl="shaders" data-name="EXPANSIVE_NATURE_V1"><i class="ph-fill ph-download-simple"></i> دانلود مستقیم</a>
+        </article>
+        <div class="section-heading"><h2>سایر شیدرها</h2><a href="/shaders/">مشاهده همه <i class="ph ph-arrow-left"></i></a></div>
+        <div class="packs-grid"><article class="tile" data-editions="java" data-tested="false" data-featured="false">
+      <a href="/shaders/bliss/" class="tile-link">
+        <div class="cover" data-category="shaders"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>Bliss</bdi></h3>
+          <div class="item-badges"><span class="tested-badge untested"><i class="ph-bold ph-minus-circle"></i> تست نشده</span><span class="mod-compat-badge">جاوا</span></div>
+          
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
         </div>
-        <div class="catalog-heading" style="margin-top:40px;"><h2>شیدرها دیگر </h2><p>از آرشیو پک کرفت ببین:</p></div>
-        <div class="packs-grid" style="display:grid;">
-<a href="/shaders/bliss/" class="mod-item" style="text-decoration:none;color:inherit;--i:0">
-                        <div class="item-head"><i class="ph-fill ph-sparkle mod-item-icon"></i></div>
-                        <span class="mod-item-name">Bliss</span>
-                        <div class="item-badges"><span class="tested-badge untested"><i class="ph-bold ph-minus-circle"></i> تست نشده</span><span class="mod-compat-badge">جاوا</span></div>
-                        
-                        <span class="item-more">مشاهده و دانلود <i class="ph-bold ph-arrow-left"></i></span>
-                    </a>
-<a href="/shaders/chroma-visuals/" class="mod-item" style="text-decoration:none;color:inherit;--i:1">
-                        <div class="item-head"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Chroma%20Visuals/photo_2026-08-16_20-50-18.jpg" alt="Chroma Visuals" class="item-icon-img" loading="lazy" width="72" height="72"></div>
-                        <span class="mod-item-name">Chroma Visuals</span>
-                        <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک(پچ)</span></div>
-                        <p class="pack-item-desc">نسخه 1.12به بالا
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="false">
+      <a href="/shaders/chroma-visuals/" class="tile-link">
+        <div class="cover" data-category="shaders"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Chroma%20Visuals/photo_2026-08-16_20-50-18.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>Chroma Visuals</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک(پچ)</span></div>
+          <p class="pack-item-desc">نسخه 1.12به بالا
 (بچ شده)</p>
-                        <span class="item-more">مشاهده و دانلود <i class="ph-bold ph-arrow-left"></i></span>
-                    </a>
-<a href="/shaders/dexten-shader-mcpe-1-19/" class="mod-item" style="text-decoration:none;color:inherit;--i:2">
-                        <div class="item-head"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Dexten-Shader-MCPE-1.19/photo_2026-08-16_23-12-43.jpg" alt="Dexten-Shader-MCPE-1.19" class="item-icon-img" loading="lazy" width="72" height="72"></div>
-                        <span class="mod-item-name">Dexten-Shader-MCPE-1.19</span>
-                        <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک (پچ)</span></div>
-                        <p class="pack-item-desc">نسخه 1.12 به بالا
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="false">
+      <a href="/shaders/dexten-shader-mcpe-1-19/" class="tile-link">
+        <div class="cover" data-category="shaders"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Dexten-Shader-MCPE-1.19/photo_2026-08-16_23-12-43.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>Dexten-Shader-MCPE-1.19</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک (پچ)</span></div>
+          <p class="pack-item-desc">نسخه 1.12 به بالا
 (پچ شده)</p>
-                        <span class="item-more">مشاهده و دانلود <i class="ph-bold ph-arrow-left"></i></span>
-                    </a>
-<a href="/shaders/forge-medieval-fantasy/" class="mod-item" style="text-decoration:none;color:inherit;--i:3">
-                        <div class="item-head"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Forge%20Medieval%20Fantasy/photo_2026-08-16_21-19-02.jpg" alt="Forge Medieval Fantasy" class="item-icon-img" loading="lazy" width="72" height="72"></div>
-                        <span class="mod-item-name">Forge Medieval Fantasy</span>
-                        <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک (پچ)</span></div>
-                        <p class="pack-item-desc">نسخه 1.12به بالا (پچ شده)</p>
-                        <span class="item-more">مشاهده و دانلود <i class="ph-bold ph-arrow-left"></i></span>
-                    </a>
-<a href="/shaders/fused-s-falling-leaves-mt/" class="mod-item" style="text-decoration:none;color:inherit;--i:4">
-                        <div class="item-head"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Fused&#39;s%20Falling%20Leaves%20mt/photo_2026-08-16_23-08-07.jpg" alt="Fused&#39;s Falling Leaves mt" class="item-icon-img" loading="lazy" width="72" height="72"></div>
-                        <span class="mod-item-name">Fused&#39;s Falling Leaves mt</span>
-                        <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک (پچ)</span></div>
-                        <p class="pack-item-desc">نسخه 1.12به بالا(پچ شده)</p>
-                        <span class="item-more">مشاهده و دانلود <i class="ph-bold ph-arrow-left"></i></span>
-                    </a>
-<a href="/shaders/kellys_rtx_base_pack_3-6/" class="mod-item" style="text-decoration:none;color:inherit;--i:5">
-                        <div class="item-head"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Kellys_RTX_Base_pack_3.6/photo_2026-08-16_22-55-13.jpg" alt="Kellys_RTX_Base_pack_3.6" class="item-icon-img" loading="lazy" width="72" height="72"></div>
-                        <span class="mod-item-name">Kellys_RTX_Base_pack_3.6</span>
-                        <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک(پچ)</span></div>
-                        <p class="pack-item-desc">نسخه 1.12به بالا(پچ شده)</p>
-                        <span class="item-more">مشاهده و دانلود <i class="ph-bold ph-arrow-left"></i></span>
-                    </a>
-<a href="/shaders/luminous-dreams-v1-0/" class="mod-item" style="text-decoration:none;color:inherit;--i:6">
-                        <div class="item-head"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Luminous%20Dreams%20v1.0/photo_2026-08-16_23-10-14.jpg" alt="Luminous Dreams v1.0" class="item-icon-img" loading="lazy" width="72" height="72"></div>
-                        <span class="mod-item-name">Luminous Dreams v1.0</span>
-                        <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک(پچ)</span></div>
-                        <p class="pack-item-desc">نسخه 1.12به بالا(پچ شده)</p>
-                        <span class="item-more">مشاهده و دانلود <i class="ph-bold ph-arrow-left"></i></span>
-                    </a>
-<a href="/shaders/lunac-shaders---3d-v1-0/" class="mod-item" style="text-decoration:none;color:inherit;--i:7">
-                        <div class="item-head"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Lunac%20shaders%20-%203D%20v1.0/photo_2026-08-12_16-42-42.jpg" alt="Lunac shaders - 3D v1.0" class="item-icon-img" loading="lazy" width="72" height="72"></div>
-                        <span class="mod-item-name">Lunac shaders - 3D v1.0</span>
-                        <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک</span></div>
-                        <p class="pack-item-desc">نسخه 1.12به بالا</p>
-                        <span class="item-more">مشاهده و دانلود <i class="ph-bold ph-arrow-left"></i></span>
-                    </a>
-</div>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="false">
+      <a href="/shaders/forge-medieval-fantasy/" class="tile-link">
+        <div class="cover" data-category="shaders"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Forge%20Medieval%20Fantasy/photo_2026-08-16_21-19-02.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>Forge Medieval Fantasy</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک (پچ)</span></div>
+          <p class="pack-item-desc">نسخه 1.12به بالا (پچ شده)</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="false">
+      <a href="/shaders/fused-s-falling-leaves-mt/" class="tile-link">
+        <div class="cover" data-category="shaders"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Fused&#39;s%20Falling%20Leaves%20mt/photo_2026-08-16_23-08-07.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>Fused&#39;s Falling Leaves mt</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک (پچ)</span></div>
+          <p class="pack-item-desc">نسخه 1.12به بالا(پچ شده)</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="false">
+      <a href="/shaders/kellys_rtx_base_pack_3-6/" class="tile-link">
+        <div class="cover" data-category="shaders"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Kellys_RTX_Base_pack_3.6/photo_2026-08-16_22-55-13.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>Kellys_RTX_Base_pack_3.6</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک(پچ)</span></div>
+          <p class="pack-item-desc">نسخه 1.12به بالا(پچ شده)</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="false">
+      <a href="/shaders/luminous-dreams-v1-0/" class="tile-link">
+        <div class="cover" data-category="shaders"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Luminous%20Dreams%20v1.0/photo_2026-08-16_23-10-14.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>Luminous Dreams v1.0</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک(پچ)</span></div>
+          <p class="pack-item-desc">نسخه 1.12به بالا(پچ شده)</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      
+    </article>
+<article class="tile" data-editions="bedrock" data-tested="true" data-featured="false">
+      <a href="/shaders/lunac-shaders---3d-v1-0/" class="tile-link">
+        <div class="cover" data-category="shaders"><img src="https://raw.githubusercontent.com/Net2027/PackCraft/main/Shader/Lunac%20shaders%20-%203D%20v1.0/photo_2026-08-12_16-42-42.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="tile-copy">
+          <h3 class="entry-name"><bdi>Lunac shaders - 3D v1.0</bdi></h3>
+          <div class="item-badges"><span class="tested-badge tested"><i class="ph-fill ph-check-circle"></i> تست شده</span><span class="mod-compat-badge">سازگار با بدراک</span></div>
+          <p class="pack-item-desc">نسخه 1.12به بالا</p>
+          <span class="item-more">مشاهده و دانلود <i class="ph ph-arrow-left"></i></span>
+        </div>
+      </a>
+      <button class="save" type="button" aria-label="ذخیره" aria-pressed="false" hidden><span class="bookmark" aria-hidden="true"></span></button>
+      
+    </article></div>
         <div class="ad-inline"><div class="yn-bnr" id="ynpos-21391"></div></div>
     </main>
     <div class="ad-strip ad-strip--bottom">
@@ -220,12 +253,18 @@
     <footer>
         <div class="footer-inner">
             <div class="footer-brand">
-                <img src="/logo.png" alt="" loading="lazy">
+                <img src="/assets/brand.webp" alt="" loading="lazy">
                 <div class="footer-brand-text">
                     <strong>پک کرفت</strong>
                     <span aria-hidden="true">دنیای تو، به سبک تو</span>
                 </div>
             </div>
+            <nav class="footer-links-quick" aria-label="پیوندهای مفید">
+                <a href="/#guide">راهنمای نصب</a>
+                <a href="/#about">درباره ما</a>
+                <a href="/#contact">تماس با ما</a>
+                <a href="https://packcraft.zapier.app/" target="_blank" rel="noopener">پشتیبانی</a>
+            </nav>
             <div class="footer-rights">
                 تمامی حقوق برای <strong>پک کرفت</strong> محفوظ است - ۱۴۰۵
             </div>
@@ -237,6 +276,7 @@
     if(t)t.addEventListener('click',function(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='light'?'dark':'light';d.setAttribute('data-theme',n);try{localStorage.setItem('packcraft_theme',n);}catch(e){}});
     var h=document.getElementById('site-header'),b=document.getElementById('nav-toggle');
     function setMenu(o){if(h)h.classList.toggle('nav-open',o);if(b){b.setAttribute('aria-expanded',o?'true':'false');var i=b.querySelector('i');if(i)i.className=o?'ph-bold ph-x':'ph-bold ph-list';}}
+    window.addEventListener('resize',function(){if(window.innerWidth>1040)setMenu(false);});
     if(b)b.addEventListener('click',function(){setMenu(!h.classList.contains('nav-open'));});
     document.addEventListener('click',function(e){if(h&&h.classList.contains('nav-open')&&!h.contains(e.target))setMenu(false);});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
@@ -244,5 +284,6 @@
     document.addEventListener('click',function(e){var a=e.target.closest('[data-dl]');if(!a)return;try{fetch(AB+'/api/download-hit/'+a.getAttribute('data-dl')+'/'+encodeURIComponent(a.getAttribute('data-name')),{keepalive:true}).catch(function(){});}catch(x){}});
 })();
 </script>
+    <script src="/site-client.js?v=valley1" defer></script>
 </body>
 </html>
