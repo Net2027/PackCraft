@@ -790,3 +790,620 @@ footer { padding-inline: 0; }
     .ph, .ph-fill, .ph-bold, .bookmark { forced-color-adjust: none; background: CanvasText; }
     .hero-title span { -webkit-text-fill-color: currentColor; }
 }
+
+/* ---------- Quiet empty covers (catalog cards only) ---------- */
+.tile .cover:not(:has(img:not([hidden]))) {
+    background: var(--surface-2);
+}
+.tile .cover:not(:has(img:not([hidden])))::before {
+    content: none;
+}
+.tile .cover:not(:has(img:not([hidden])))::after {
+    content: 'بدون تصویر';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--text-dim);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ---------- PackCraft seasonal layer: Shab-e Yalda 1405 ---------- */
+/* Original 16x16 pixel sprites, no external image requests. */
+:root {
+    --pc-y-pomegranate: 5em 0em #f4bb66,
+        9em 0em #f4bb66,
+        5em 1em #f4bb66,
+        6em 1em #f4bb66,
+        8em 1em #f4bb66,
+        9em 1em #f4bb66,
+        6em 2em #f4bb66,
+        7em 2em #f4bb66,
+        8em 2em #f4bb66,
+        6em 3em #b36b3f,
+        7em 3em #f4bb66,
+        8em 3em #b36b3f,
+        4em 4em #6b1736,
+        5em 4em #6b1736,
+        6em 4em #6b1736,
+        7em 4em #6b1736,
+        8em 4em #6b1736,
+        9em 4em #6b1736,
+        10em 4em #6b1736,
+        2em 5em #6b1736,
+        3em 5em #6b1736,
+        4em 5em #ff8791,
+        5em 5em #ff8791,
+        6em 5em #dc3f55,
+        7em 5em #dc3f55,
+        8em 5em #dc3f55,
+        9em 5em #dc3f55,
+        10em 5em #a92445,
+        11em 5em #6b1736,
+        12em 5em #6b1736,
+        2em 6em #6b1736,
+        3em 6em #ff8791,
+        4em 6em #ff8791,
+        5em 6em #dc3f55,
+        6em 6em #dc3f55,
+        7em 6em #dc3f55,
+        8em 6em #dc3f55,
+        9em 6em #dc3f55,
+        10em 6em #a92445,
+        11em 6em #a92445,
+        12em 6em #a92445,
+        13em 6em #6b1736,
+        1em 7em #6b1736,
+        2em 7em #ff8791,
+        3em 7em #ff8791,
+        4em 7em #f9616c,
+        5em 7em #f9616c,
+        6em 7em #dc3f55,
+        7em 7em #dc3f55,
+        8em 7em #dc3f55,
+        9em 7em #dc3f55,
+        10em 7em #dc3f55,
+        11em 7em #a92445,
+        12em 7em #a92445,
+        13em 7em #a92445,
+        14em 7em #6b1736,
+        1em 8em #6b1736,
+        2em 8em #dc3f55,
+        3em 8em #f9616c,
+        4em 8em #f9616c,
+        5em 8em #dc3f55,
+        6em 8em #dc3f55,
+        7em 8em #dc3f55,
+        8em 8em #dc3f55,
+        9em 8em #dc3f55,
+        10em 8em #dc3f55,
+        11em 8em #a92445,
+        12em 8em #a92445,
+        13em 8em #a92445,
+        14em 8em #6b1736,
+        1em 9em #6b1736,
+        2em 9em #dc3f55,
+        3em 9em #dc3f55,
+        4em 9em #dc3f55,
+        5em 9em #dc3f55,
+        6em 9em #dc3f55,
+        7em 9em #dc3f55,
+        8em 9em #dc3f55,
+        9em 9em #dc3f55,
+        10em 9em #dc3f55,
+        11em 9em #a92445,
+        12em 9em #a92445,
+        13em 9em #a92445,
+        14em 9em #6b1736,
+        1em 10em #6b1736,
+        2em 10em #dc3f55,
+        3em 10em #dc3f55,
+        4em 10em #dc3f55,
+        5em 10em #dc3f55,
+        6em 10em #dc3f55,
+        7em 10em #dc3f55,
+        8em 10em #dc3f55,
+        9em 10em #dc3f55,
+        10em 10em #a92445,
+        11em 10em #a92445,
+        12em 10em #a92445,
+        13em 10em #a92445,
+        14em 10em #6b1736,
+        2em 11em #6b1736,
+        3em 11em #dc3f55,
+        4em 11em #dc3f55,
+        5em 11em #dc3f55,
+        6em 11em #dc3f55,
+        7em 11em #dc3f55,
+        8em 11em #dc3f55,
+        9em 11em #a92445,
+        10em 11em #a92445,
+        11em 11em #a92445,
+        12em 11em #a92445,
+        13em 11em #6b1736,
+        2em 12em #6b1736,
+        3em 12em #6b1736,
+        4em 12em #dc3f55,
+        5em 12em #dc3f55,
+        6em 12em #dc3f55,
+        7em 12em #dc3f55,
+        8em 12em #a92445,
+        9em 12em #a92445,
+        10em 12em #a92445,
+        11em 12em #a92445,
+        12em 12em #6b1736,
+        13em 12em #6b1736,
+        4em 13em #6b1736,
+        5em 13em #6b1736,
+        6em 13em #a92445,
+        7em 13em #a92445,
+        8em 13em #a92445,
+        9em 13em #6b1736,
+        10em 13em #6b1736,
+        6em 14em #6b1736,
+        7em 14em #6b1736,
+        8em 14em #6b1736;
+    --pc-y-watermelon: 7em 1em #f34a5b,
+        8em 1em #f34a5b,
+        6em 2em #f34a5b,
+        7em 2em #f34a5b,
+        8em 2em #f34a5b,
+        9em 2em #f34a5b,
+        5em 3em #f34a5b,
+        6em 3em #f34a5b,
+        7em 3em #ff8e83,
+        8em 3em #f34a5b,
+        9em 3em #f34a5b,
+        10em 3em #f34a5b,
+        4em 4em #f34a5b,
+        5em 4em #f34a5b,
+        6em 4em #ff8e83,
+        7em 4em #f34a5b,
+        8em 4em #f34a5b,
+        9em 4em #44243c,
+        10em 4em #f34a5b,
+        11em 4em #f34a5b,
+        3em 5em #f34a5b,
+        4em 5em #f34a5b,
+        5em 5em #44243c,
+        6em 5em #f34a5b,
+        7em 5em #f34a5b,
+        8em 5em #f34a5b,
+        9em 5em #f34a5b,
+        10em 5em #f34a5b,
+        11em 5em #f34a5b,
+        12em 5em #f34a5b,
+        2em 6em #f34a5b,
+        3em 6em #f34a5b,
+        4em 6em #ff8e83,
+        5em 6em #f34a5b,
+        6em 6em #f34a5b,
+        7em 6em #44243c,
+        8em 6em #f34a5b,
+        9em 6em #f34a5b,
+        10em 6em #be2947,
+        11em 6em #f34a5b,
+        12em 6em #f34a5b,
+        13em 6em #f34a5b,
+        1em 7em #f34a5b,
+        2em 7em #f34a5b,
+        3em 7em #f34a5b,
+        4em 7em #44243c,
+        5em 7em #f34a5b,
+        6em 7em #f34a5b,
+        7em 7em #f34a5b,
+        8em 7em #f34a5b,
+        9em 7em #f34a5b,
+        10em 7em #f34a5b,
+        11em 7em #f34a5b,
+        12em 7em #f34a5b,
+        13em 7em #f34a5b,
+        14em 7em #f34a5b,
+        1em 8em #f34a5b,
+        2em 8em #f34a5b,
+        3em 8em #ff8e83,
+        4em 8em #f34a5b,
+        5em 8em #f34a5b,
+        6em 8em #f34a5b,
+        7em 8em #44243c,
+        8em 8em #f34a5b,
+        9em 8em #f34a5b,
+        10em 8em #f34a5b,
+        11em 8em #44243c,
+        12em 8em #f34a5b,
+        13em 8em #be2947,
+        14em 8em #f34a5b,
+        15em 8em #f34a5b,
+        1em 9em #f34a5b,
+        2em 9em #f34a5b,
+        3em 9em #f34a5b,
+        4em 9em #44243c,
+        5em 9em #f34a5b,
+        6em 9em #f34a5b,
+        7em 9em #f34a5b,
+        8em 9em #f34a5b,
+        9em 9em #f34a5b,
+        10em 9em #be2947,
+        11em 9em #f34a5b,
+        12em 9em #f34a5b,
+        13em 9em #f34a5b,
+        14em 9em #be2947,
+        15em 9em #f34a5b,
+        2em 10em #98dd77,
+        3em 10em #f34a5b,
+        4em 10em #f34a5b,
+        5em 10em #f34a5b,
+        6em 10em #f34a5b,
+        7em 10em #f34a5b,
+        8em 10em #f34a5b,
+        9em 10em #f34a5b,
+        10em 10em #f34a5b,
+        11em 10em #f34a5b,
+        12em 10em #f34a5b,
+        13em 10em #98dd77,
+        2em 11em #329e65,
+        3em 11em #98dd77,
+        4em 11em #98dd77,
+        5em 11em #98dd77,
+        6em 11em #98dd77,
+        7em 11em #98dd77,
+        8em 11em #98dd77,
+        9em 11em #98dd77,
+        10em 11em #98dd77,
+        11em 11em #98dd77,
+        12em 11em #98dd77,
+        13em 11em #329e65,
+        3em 12em #329e65,
+        4em 12em #329e65,
+        5em 12em #329e65,
+        6em 12em #329e65,
+        7em 12em #329e65,
+        8em 12em #329e65,
+        9em 12em #329e65,
+        10em 12em #329e65,
+        11em 12em #329e65,
+        12em 12em #329e65,
+        5em 13em #174d49,
+        6em 13em #174d49,
+        7em 13em #174d49,
+        8em 13em #174d49,
+        9em 13em #174d49,
+        10em 13em #174d49;
+    --pc-y-beetroot: 2em 0em #56bb72,
+        3em 0em #56bb72,
+        10em 0em #56bb72,
+        11em 0em #56bb72,
+        2em 1em #8ad886,
+        3em 1em #56bb72,
+        4em 1em #56bb72,
+        9em 1em #56bb72,
+        10em 1em #56bb72,
+        11em 1em #8ad886,
+        3em 2em #8ad886,
+        4em 2em #56bb72,
+        5em 2em #56bb72,
+        8em 2em #56bb72,
+        9em 2em #56bb72,
+        10em 2em #8ad886,
+        4em 3em #8ad886,
+        5em 3em #56bb72,
+        7em 3em #56bb72,
+        8em 3em #56bb72,
+        9em 3em #8ad886,
+        5em 4em #23734e,
+        6em 4em #56bb72,
+        7em 4em #23734e,
+        4em 5em #591b44,
+        5em 5em #591b44,
+        6em 5em #591b44,
+        7em 5em #591b44,
+        8em 5em #591b44,
+        9em 5em #591b44,
+        3em 6em #591b44,
+        4em 6em #e84b7d,
+        5em 6em #ff91a9,
+        6em 6em #ff91a9,
+        7em 6em #b53069,
+        8em 6em #b53069,
+        9em 6em #862353,
+        10em 6em #591b44,
+        11em 6em #591b44,
+        2em 7em #591b44,
+        3em 7em #e84b7d,
+        4em 7em #ff91a9,
+        5em 7em #ff91a9,
+        6em 7em #b53069,
+        7em 7em #b53069,
+        8em 7em #b53069,
+        9em 7em #b53069,
+        10em 7em #862353,
+        11em 7em #862353,
+        12em 7em #591b44,
+        2em 8em #591b44,
+        3em 8em #e84b7d,
+        4em 8em #ff91a9,
+        5em 8em #b53069,
+        6em 8em #b53069,
+        7em 8em #b53069,
+        8em 8em #b53069,
+        9em 8em #b53069,
+        10em 8em #862353,
+        11em 8em #862353,
+        12em 8em #591b44,
+        2em 9em #591b44,
+        3em 9em #b53069,
+        4em 9em #b53069,
+        5em 9em #b53069,
+        6em 9em #b53069,
+        7em 9em #b53069,
+        8em 9em #b53069,
+        9em 9em #862353,
+        10em 9em #862353,
+        11em 9em #862353,
+        12em 9em #591b44,
+        3em 10em #591b44,
+        4em 10em #b53069,
+        5em 10em #b53069,
+        6em 10em #b53069,
+        7em 10em #b53069,
+        8em 10em #862353,
+        9em 10em #862353,
+        10em 10em #862353,
+        11em 10em #591b44,
+        4em 11em #591b44,
+        5em 11em #b53069,
+        6em 11em #862353,
+        7em 11em #862353,
+        8em 11em #862353,
+        9em 11em #591b44,
+        10em 11em #591b44,
+        5em 12em #591b44,
+        6em 12em #862353,
+        7em 12em #862353,
+        8em 12em #591b44,
+        6em 13em #591b44,
+        7em 13em #862353,
+        6em 14em #591b44,
+        7em 15em #591b44;
+    --pc-y-candle: 7em 0em #ffce69,
+        6em 1em #ffce69,
+        7em 1em #fff2ae,
+        6em 2em #ffce69,
+        7em 2em #fff2ae,
+        8em 2em #ffce69,
+        5em 3em #e56c39,
+        6em 3em #ffce69,
+        7em 3em #fff2ae,
+        8em 3em #fff2ae,
+        9em 3em #ffce69,
+        5em 4em #e56c39,
+        6em 4em #ffce69,
+        7em 4em #ffce69,
+        8em 4em #ffce69,
+        9em 4em #e56c39,
+        6em 5em #e56c39,
+        7em 5em #e56c39,
+        8em 5em #e56c39,
+        7em 6em #825136,
+        5em 7em #825136,
+        6em 7em #825136,
+        7em 7em #825136,
+        8em 7em #825136,
+        9em 7em #825136,
+        10em 7em #825136,
+        5em 8em #825136,
+        6em 8em #f8dbc1,
+        7em 8em #f8dbc1,
+        8em 8em #f8dbc1,
+        9em 8em #d9a77d,
+        10em 8em #825136,
+        5em 9em #825136,
+        6em 9em #f8dbc1,
+        7em 9em #f8dbc1,
+        8em 9em #f8dbc1,
+        9em 9em #d9a77d,
+        10em 9em #825136,
+        5em 10em #825136,
+        6em 10em #f8dbc1,
+        7em 10em #d9a77d,
+        8em 10em #f8dbc1,
+        9em 10em #d9a77d,
+        10em 10em #825136,
+        5em 11em #825136,
+        6em 11em #f8dbc1,
+        7em 11em #f8dbc1,
+        8em 11em #d9a77d,
+        9em 11em #d9a77d,
+        10em 11em #825136,
+        5em 12em #825136,
+        6em 12em #f8dbc1,
+        7em 12em #f8dbc1,
+        8em 12em #d9a77d,
+        9em 12em #d9a77d,
+        10em 12em #825136,
+        4em 13em #7c3d40,
+        5em 13em #825136,
+        6em 13em #825136,
+        7em 13em #825136,
+        8em 13em #825136,
+        9em 13em #825136,
+        10em 13em #825136,
+        11em 13em #7c3d40,
+        3em 14em #7c3d40,
+        4em 14em #7c3d40,
+        5em 14em #7c3d40,
+        6em 14em #7c3d40,
+        7em 14em #7c3d40,
+        8em 14em #7c3d40,
+        9em 14em #7c3d40,
+        10em 14em #7c3d40,
+        11em 14em #7c3d40,
+        12em 14em #7c3d40;
+}
+.pc-y-pomegranate { --pc-y-sprite: var(--pc-y-pomegranate); }
+.pc-y-watermelon { --pc-y-sprite: var(--pc-y-watermelon); }
+.pc-y-beetroot { --pc-y-sprite: var(--pc-y-beetroot); }
+.pc-y-candle { --pc-y-sprite: var(--pc-y-candle); }
+
+.pc-y-sprite {
+    display: block;
+    position: relative;
+    flex: none;
+    width: 16em;
+    height: 16em;
+}
+.pc-y-sprite::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1em;
+    height: 1em;
+    box-shadow: var(--pc-y-sprite);
+}
+html[data-pc-yalda] .header-shell::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #e65470 22%, #efcb81 50%, #62bb87 78%, transparent);
+    opacity: .9;
+    pointer-events: none;
+}
+html[data-pc-yalda] .logo-badge {
+    position: relative;
+}
+html[data-pc-yalda] .logo-badge::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -3px;
+    font-size: 1.05px;
+    width: 1em;
+    height: 1em;
+    box-shadow: var(--pc-y-pomegranate);
+    filter: drop-shadow(0 1px 2px #32101ba8);
+    pointer-events: none;
+}
+html[data-pc-yalda] .landscape::after {
+    box-shadow: inset 0 0 150px #9f254535;
+}
+html[data-pc-yalda] footer {
+    border-top-color: #b3616670;
+}
+
+/* Small, decorative still life in the artwork area; never covers navigation or search. */
+.pc-y-display {
+    position: absolute;
+    z-index: 1;
+    left: max(24px, calc((100% - var(--width))/2 + 24px));
+    top: 43%;
+    transform: translateY(-50%);
+    width: min(292px, 42%);
+    padding: 18px 22px 16px;
+    text-align: center;
+    direction: rtl;
+    color: #fff3e5;
+    border: 1px solid #ffc28f57;
+    border-radius: 22px;
+    background: linear-gradient(150deg,#351328f0,#1b1426e6 63%,#17312be8);
+    box-shadow: 0 14px 48px #0e081a55, inset 0 1px #ffffff18, 0 0 42px #f9607820;
+    pointer-events: none;
+}
+.pc-y-display::before,
+.pc-y-display::after {
+    content: '✦';
+    position: absolute;
+    color: #ffda8b;
+    font-size: 16px;
+    line-height: 1;
+    text-shadow: 0 0 12px #fbb86b;
+}
+.pc-y-display::before { top: 13px; left: 16px; }
+.pc-y-display::after { top: 16px; right: 16px; font-size: 11px; }
+.pc-y-still-life {
+    display: flex;
+    direction: ltr;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    padding: 4px 0 10px;
+}
+.pc-y-still-life .pc-y-sprite {
+    font-size: 3px;
+    filter: drop-shadow(0 5px 3px #1009128c);
+}
+.pc-y-still-life .pc-y-pomegranate {
+    font-size: 4.1px;
+    filter: drop-shadow(0 4px 3px #1009128c) drop-shadow(0 0 10px #ee647844);
+}
+.pc-y-still-life .pc-y-candle { font-size: 2.85px; }
+.pc-y-greeting {
+    margin: 0;
+    padding-top: 6px;
+    border-top: 1px solid #ffc28f30;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.7;
+    color: #ffe2aa;
+    text-shadow: 0 2px 8px #f8b86b38;
+}
+
+/* Fruit drift is GPU-friendly, entirely non-interactive, and reduced on small screens. */
+.pc-y-rain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+.pc-y-drop {
+    position: absolute;
+    top: -56px;
+    left: var(--pc-y-x);
+    opacity: 0;
+    animation: pc-y-fall var(--pc-y-duration) linear var(--pc-y-delay) infinite;
+    filter: drop-shadow(0 2px 3px #2b0d1e55);
+}
+.pc-y-drop .pc-y-sprite {
+    font-size: var(--pc-y-size);
+    transform: rotate(var(--pc-y-tilt));
+}
+@keyframes pc-y-fall {
+    0% { opacity: 0; transform: translate3d(0,0,0); }
+    9% { opacity: .72; }
+    84% { opacity: .65; }
+    100% { opacity: 0; transform: translate3d(var(--pc-y-drift),calc(100vh + 112px),0); }
+}
+@media (max-width: 840px) and (min-width: 681px) {
+    .pc-y-display { left: 22px; width: min(270px, 40%); padding: 14px 12px 12px; }
+    .pc-y-still-life .pc-y-sprite { font-size: 2.6px; }
+    .pc-y-still-life .pc-y-pomegranate { font-size: 3.5px; }
+}
+@media (max-width: 680px) {
+    .pc-y-display {
+        top: 18px;
+        left: 50%;
+        width: min(238px, 75%);
+        transform: translateX(-50%);
+        padding: 9px 14px 8px;
+        border-radius: 16px;
+    }
+    .pc-y-still-life { gap: 5px; padding: 2px 0 5px; }
+    .pc-y-still-life .pc-y-sprite { font-size: 2.25px; }
+    .pc-y-still-life .pc-y-pomegranate { font-size: 2.85px; }
+    .pc-y-greeting { font-size: 17px; padding-top: 4px; }
+    .pc-y-drop:nth-child(n+7) { display: none; }
+    .pc-y-drop .pc-y-sprite { font-size: calc(var(--pc-y-size) * .8); }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    .pc-y-rain { display: none; }
+}
+@media (forced-colors: active) {
+    .pc-y-still-life, .pc-y-display::before, .pc-y-display::after,
+    html[data-pc-yalda] .logo-badge::after,
+    html[data-pc-yalda] .header-shell::after { display: none; }
+    .pc-y-display { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+    .pc-y-greeting { color: CanvasText; }
+}

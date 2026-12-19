@@ -9,6 +9,94 @@
         .replace(/[۰-۹]/g, n => '۰۱۲۳۴۵۶۷۸۹'.indexOf(n))
         .replace(/[\s\u200c\u200d_-]+/g, ' ').trim();
 
+
+    // Seasonal visual layer (Yalda 1405). Dates are Iran local time, not device timezone.
+    // Automatically removes decorations at 08:00 on 1 Dey, even if the page stays open.
+    function setupYalda() {
+        const start = Date.parse('2026-12-19T00:00:00+03:30');
+        const end = Date.parse('2026-12-22T08:00:00+03:30');
+        const root = document.documentElement;
+        let display = null;
+        let rain = null;
+        let timer = null;
+
+        function sprite(name) {
+            const icon = document.createElement('span');
+            icon.className = 'pc-y-sprite pc-y-' + name;
+            icon.setAttribute('aria-hidden', 'true');
+            return icon;
+        }
+
+        function enable() {
+            if (root.hasAttribute('data-pc-yalda')) return;
+            root.setAttribute('data-pc-yalda', '');
+            const landscape = one('.hero-scene .landscape');
+            if (landscape) {
+                display = document.createElement('div');
+                display.className = 'pc-y-display';
+                const art = document.createElement('div');
+                art.className = 'pc-y-still-life';
+                art.setAttribute('aria-hidden', 'true');
+                for (const name of ['watermelon', 'pomegranate', 'beetroot', 'candle']) {
+                    art.append(sprite(name));
+                }
+                const greeting = document.createElement('p');
+                greeting.className = 'pc-y-greeting';
+                greeting.textContent = 'یلداتون مبارک!';
+                display.append(art, greeting);
+                // Landscape is decorative; expose only the greeting to assistive technology.
+                landscape.removeAttribute('aria-hidden');
+                landscape.append(display);
+            }
+            rain = document.createElement('div');
+            rain.className = 'pc-y-rain';
+            rain.setAttribute('aria-hidden', 'true');
+            const types = ['pomegranate', 'watermelon', 'beetroot'];
+            const positions = [4, 94, 13, 84, 26, 72, 39, 61, 8, 90, 19, 53, 79, 32];
+            positions.forEach((position, i) => {
+                const drop = document.createElement('span');
+                drop.className = 'pc-y-drop';
+                drop.style.setProperty('--pc-y-x', position + '%');
+                drop.style.setProperty('--pc-y-duration', (15 + (i * 3) % 12) + 's');
+                drop.style.setProperty('--pc-y-delay', ((i % 3 === 0) ? i / 2 : -(i * 1.7 + 2)) + 's');
+                drop.style.setProperty('--pc-y-size', (1.45 + (i % 4) * .22) + 'px');
+                drop.style.setProperty('--pc-y-drift', (i % 2 ? -27 : 21) + 'px');
+                drop.style.setProperty('--pc-y-tilt', (i % 2 ? -15 : 12) + 'deg');
+                drop.append(sprite(types[i % types.length]));
+                rain.append(drop);
+            });
+            document.body.append(rain);
+        }
+
+        function disable() {
+            root.removeAttribute('data-pc-yalda');
+            if (display) {
+                const landscape = display.parentElement;
+                if (landscape) landscape.setAttribute('aria-hidden', 'true');
+                display.remove();
+                display = null;
+            }
+            if (rain) { rain.remove(); rain = null; }
+        }
+
+        function sync() {
+            clearTimeout(timer);
+            const now = Date.now();
+            if (now >= start && now < end) {
+                enable();
+                timer = setTimeout(sync, Math.min(end - now, 60000));
+            } else {
+                disable();
+                if (now < start) timer = setTimeout(sync, Math.min(start - now, 60000));
+            }
+        }
+        sync();
+        window.addEventListener('pageshow', sync);
+        document.addEventListener('visibilitychange', sync);
+    }
+
+    setupYalda();
+
     function fallback(image) {
         if (image.matches('.cover img, .card-graphic img')) image.hidden = true;
     }
