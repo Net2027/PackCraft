@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T07:23:15Z",
+  "updatedAt": "2026-12-19T08:36:08Z",
   "packs": [
     {
       "name": "!          §2§l§oToxin §f§l§o16x",
@@ -706,11 +706,11 @@
       "featured": false
     },
     {
-      "name": "ردیاب آور ها",
-      "file": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/ردیاب آور ها/File/Simple_Ore_Detector_AchievementFriendly!+CraftableV1_30.mcaddon",
+      "name": "ردیاب اور ها",
+      "file": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/ردیاب اور ها/File/Simple_Ore_Detector_AchievementFriendly!+CraftableV1_30.mcaddon",
       "description": "نسخه 1.12به بالا",
       "compatibility": "سازگار با بدراک",
-      "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/ردیاب آور ها/photo_2026-07-23_15-16-27.jpg",
+      "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/ردیاب اور ها/photo_2026-07-23_15-16-27.jpg",
       "tested": true,
       "featured": false
     },
