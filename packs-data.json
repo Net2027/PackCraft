@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T13:07:29Z",
+  "updatedAt": "2026-12-20T13:18:18Z",
   "packs": [
     {
       "name": "!          §2§l§oToxin §f§l§o16x",
@@ -142,6 +142,15 @@
       "bedrock": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Pack/Ry%20pack%20133/Bedrock/§§Rey§§pack§§133.mcpack",
       "description": null,
       "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Pack/Ry%20pack%20133/IMG_20260806_170642_387.jpg",
+      "tested": false,
+      "featured": false
+    },
+    {
+      "name": "Simplebedwars",
+      "java": null,
+      "bedrock": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Pack/Simplebedwars/Bedrock/Simplebedwars%5Bpackcraft.ir%5D.mcpack",
+      "description": "پک بدوارز سازگار بدراک Simplebedwars",
+      "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Pack/Simplebedwars/639303462138195738.jpg",
       "tested": false,
       "featured": false
     },
