@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T10:56:18Z",
+  "updatedAt": "2026-12-20T12:40:33Z",
   "packs": [
     {
       "name": "!          §2§l§oToxin §f§l§o16x",
@@ -288,6 +288,15 @@
       "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Pack/همکاری ویش و دسی 2/pack.png",
       "tested": true,
       "featured": false
+    },
+    {
+      "name": "گلکسی وید",
+      "java": null,
+      "bedrock": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Pack/گلکسی وید/Bedrock/GalaxyVoid_16x.mcpack",
+      "description": "پک گلکسی وید سازگار با بدراک",
+      "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Pack/گلکسی وید/639087718589495143%20(1).jpg",
+      "tested": true,
+      "featured": true
     }
   ],
   "mods": [
