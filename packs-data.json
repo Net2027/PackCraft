@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T12:42:32Z",
+  "updatedAt": "2026-12-20T12:55:19Z",
   "packs": [
     {
       "name": "!          §2§l§oToxin §f§l§o16x",
@@ -268,6 +268,15 @@
       "bedrock": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Pack/اکشن اند استاف 1.3/Bedrock/Actions-Stuff-1.3%20.mcpack",
       "description": "بدراک 1.21.51 به بالا \r\nمناسب برای smp و رول پلی",
       "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Pack/اکشن اند استاف 1.3/actionsandstuff_Thumbnail_0-1.jpg",
+      "tested": true,
+      "featured": true
+    },
+    {
+      "name": "بتر بدوارز (BETTER BEDWARS)",
+      "java": null,
+      "bedrock": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Pack/بتر بدوارز (BETTER BEDWARS)/Bedrock/BetterBedwars%5Bpackcraft.ir%5D.mcpack",
+      "description": "پک بتر بدوارز سازگار بدراک",
+      "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Pack/بتر بدوارز (BETTER BEDWARS)/fixedblcrn-1-3-png.jpg",
       "tested": true,
       "featured": true
     },
