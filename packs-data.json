@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T10:12:23Z",
+  "updatedAt": "2026-12-21T11:03:13Z",
   "packs": [
     {
       "name": "!          §2§l§oToxin §f§l§o16x",
@@ -731,6 +731,15 @@
       "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/دستگاه های ردستونی پیشرفته/photo_2026-07-21_13-46-19.jpg",
       "tested": false,
       "featured": false
+    },
+    {
+      "name": "دیپ اسکین",
+      "file": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/دیپ اسکین/File/MosaicSkinDeep%5Bpackcraft.ir%5D.mcaddon",
+      "description": "بدراک 1.26.50 به بالا",
+      "compatibility": "سازگار بدراک",
+      "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Mod/دیپ اسکین/8d1faef3-42a8-491e-8b90-f5d214a287d9.png",
+      "tested": true,
+      "featured": true
     },
     {
       "name": "ردیاب اور ها",
