@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T13:38:03Z",
+  "updatedAt": "2026-12-24T13:44:30Z",
   "packs": [
     {
       "name": "!          §2§l§oToxin §f§l§o16x",
@@ -1690,6 +1690,14 @@
     }
   ],
   "films": [
+    {
+      "name": "بدوارز در سرور رویال لند (تست و بررسی ریسورس پک گلکسی وید)",
+      "description": "تست و بررسی ریسورس پک گلکسی وید",
+      "link": "https://aparat.com/v/ppw9rj6",
+      "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Film/بدوارز در سرور رویال لند (تست و بررسی ریسورس پک گلکسی وید)/baa488e4-51a9-4ce7-bb3b-b595d9b472a7.png",
+      "tested": true,
+      "featured": true
+    },
     {
       "name": "تست و بررسی مود وان بلاک چند نفره",
       "description": "تست و بررسی مود وان بلاک چند نفره",
