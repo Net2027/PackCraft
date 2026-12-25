@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T07:56:11Z",
+  "updatedAt": "2026-12-25T07:58:25Z",
   "packs": [
     {
       "name": "!          §2§l§oToxin §f§l§o16x",
@@ -285,7 +285,7 @@
       "java": null,
       "bedrock": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Pack/دنی پلیز (Danyplayz)/Bedrock/Danyplayz_11k.mcpack",
       "description": "بدراک 1.21 به بالا",
-      "icon": null,
+      "icon": "https://raw.githubusercontent.com/Net2027/PackCraft/main/Pack/دنی پلیز (Danyplayz)/IMG_91c8ce66-b228-48de-b957-37b548d4e1f8.jpg",
       "tested": true,
       "featured": true
     },
